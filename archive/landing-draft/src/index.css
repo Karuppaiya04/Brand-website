@@ -1,0 +1,45 @@
+﻿@import "tailwindcss";
+
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@theme {
+  --color-deep: #0801A6;
+  --color-electric: #0232F8;
+  --color-violet: #8F78FA;
+  --color-lavender: #F0E3F5;
+  --color-coral: #F67040;
+  --color-royal: #0028BD;
+  --color-lime: #DAFF55;
+  --color-ink: #08080C;
+  --color-panel: #101018;
+  --color-muted: #B5B5C2;
+  --font-sans: Manrope, Helvetica, sans-serif;
+  --font-display: Space, Helvetica, sans-serif;
+}
+:root {
+  --gradient: linear-gradient(180deg, var(--color-deep) 0%, var(--color-electric) 55%, var(--color-violet) 100%);
+  color: var(--color-ink);
+}
+body:has(dialog[open]) {overflow:hidden}
+button,select {cursor:pointer}
+:focus-visible {outline:3px solid var(--color-coral);outline-offset:4px}
+.wrap {width:min(90%,1600px);margin:auto}
+h1,h2,h3,footer button {font-family:var(--font-display);font-weight:700;letter-spacing:-.065em;line-height:1.02}
+h2 {font-size:clamp(38px,5vw,80px)}
+.pill {display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:100px;font-weight:800;letter-spacing:-.025em;transition:transform .3s,background .3s,color .3s}
+.pill svg {transition:transform .3s}
+.pill:hover {transform:translateY(-3px)}
+.pill:hover svg {transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

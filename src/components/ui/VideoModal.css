@@ -1,0 +1,16 @@
+.studio-video {
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; background: transparent; color: var(--color-white);
+}
+.studio-video[open] { display: grid; place-items: center; animation: studio-screen .32s var(--ease-studio); }
+.studio-video::backdrop { background: color-mix(in srgb, var(--color-deep) 94%, transparent); }
+.studio-video > div { width: min(94vw, 74rem, 145dvh); font-weight: 700; }
+.studio-video[data-aspect="9/16"] > div { width: min(92vw, 28rem); }
+.studio-video[data-aspect="4/5"] > div { width: min(92vw, 38rem); }
+.studio-video[data-aspect="1/1"] > div { width: min(92vw, 44rem); }
+.studio-video button { padding: .8rem; }
+.studio-video video { width: 100%; aspect-ratio: 16/9; background: var(--color-ink); object-fit: contain; }
+.studio-video[data-aspect="9/16"] video { aspect-ratio: 9/16; max-height: 80dvh; }
+.studio-video[data-aspect="4/5"] video { aspect-ratio: 4/5; max-height: 80dvh; }
+.studio-video[data-aspect="1/1"] video { aspect-ratio: 1/1; max-height: 80dvh; }
+@keyframes studio-screen { from { opacity: 0; transform: translateY(12px); } }

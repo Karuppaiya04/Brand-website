@@ -1,0 +1,53 @@
+﻿@layer components {
+  .studio-container {
+    width: min(var(--container-studio), 100% - 2 * var(--spacing-gutter));
+    margin-inline: auto;
+  }
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-grid);
+  }
+  @media (min-width: 48rem) {
+    .studio-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .studio-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+  .studio-label {
+    display: block;
+    font: 800 var(--text-label)/1.4 var(--font-sans);
+    margin-block-end: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+  .studio-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding: .85rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 800;
+    line-height: 1.25;
+    transition: transform .3s var(--ease-studio), background-color .25s, color .25s;
+  }
+  .studio-button.is-primary { background: var(--color-lime); color: var(--color-deep); }
+  .studio-button.is-outline { border-color: currentColor; }
+  .studio-button:disabled { opacity: .55; }
+  @media (hover: hover) and (pointer: fine) {
+    .studio-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--color-royal);
+      color: var(--color-white);
+    }
+  }
+  .studio-frame { overflow: clip; }
+  .studio-frame img { width: 100%; }
+  @media (min-width: 64rem) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .studio-frame[data-parallax] img { scale: 1.12; }
+  }
+}

@@ -1,0 +1,111 @@
+.sr-modal {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sr-modal::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.sr-modal[open] {
+  display: grid;
+  place-items: center;
+  animation: sr-modal-enter var(--sr-modal-ms, 280ms) var(--ease-studio) both;
+}
+
+@keyframes sr-modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.sr-modal-frame {
+  width: min(94vw, 76rem, 152dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.sr-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sr-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sr-modal-sub {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-top: 0.15rem;
+}
+
+.sr-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sr-modal-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
+  background: rgba(16, 16, 24, 0.85);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.sr-modal-btn:hover {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  border-color: var(--color-lime);
+}
+
+.sr-modal-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82dvh;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sr-modal-player video,
+.sr-modal-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-modal[open] {
+    animation: none !important;
+  }
+}

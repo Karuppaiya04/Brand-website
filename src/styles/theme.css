@@ -1,0 +1,88 @@
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  --color-*: initial;
+  --color-deep: #0801A6;
+  --color-electric: #0232F8;
+  --color-violet: #8F78FA;
+  --color-lavender: #F0E3F5;
+  --color-coral: #F67040;
+  --color-royal: #0028BD;
+  --color-lime: #DAFF55;
+  --color-ink: #08080C;
+  --color-panel: #101018;
+  --color-white: #FFFFFF;
+  --color-muted: #B5B5C2;
+  --background-image-brand: linear-gradient(180deg, var(--color-deep) 0%, var(--color-electric) 55%, var(--color-violet) 100%);
+  --font-sans: "Satoshi", Arial, sans-serif;
+  --font-display: "Satoshi", Arial, sans-serif;
+  --text-hero: clamp(2.625rem, 9vw, 3.5rem);
+  --text-heading: clamp(2rem, 7vw, 2.625rem);
+  --text-subheading: clamp(1.375rem, 5vw, 1.75rem);
+  --text-body: clamp(.875rem, 2vw, 1.125rem);
+  --text-label: clamp(.75rem, 1vw, .875rem);
+  --container-studio: 100rem;
+  --spacing-gutter: clamp(1rem, 5vw, 1.25rem);
+  --spacing-section: clamp(3rem, 10vw, 4.5rem);
+  --spacing-grid: clamp(1rem, 2vw, 2rem);
+  --ease-studio: cubic-bezier(.22, 1, .36, 1);
+}
+
+@layer theme {
+  @media (min-width: 48rem) {
+    :root {
+      --text-hero: clamp(3.5rem, 8vw, 5.5rem);
+      --text-heading: clamp(2.625rem, 5.5vw, 3.5rem);
+      --text-subheading: clamp(1.75rem, 3vw, 2.5rem);
+      --text-body: clamp(1rem, 1.35vw, 1.125rem);
+      --spacing-gutter: clamp(1.5rem, 3.125vw, 2rem);
+      --spacing-section: clamp(4rem, 9vw, 6rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --text-hero: clamp(5.5rem, 7vw, 7.5rem);
+      --text-heading: clamp(3.5rem, 5vw, 5rem);
+      --spacing-gutter: clamp(2.5rem, 4.5vw, 5rem);
+      --spacing-section: clamp(6.25rem, 8vw, 8.75rem);
+    }
+  }
+}

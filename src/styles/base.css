@@ -1,0 +1,44 @@
+﻿/* Tailwind Preflight supplies the element reset and border-box sizing. */
+@layer base {
+  html {
+    background: var(--color-deep);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  #root { min-block-size: 100svh; isolation: isolate; }
+  h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--text-hero); line-height: 1.02; }
+  h2 { font-size: var(--text-heading); }
+  h3 { font-size: var(--text-subheading); }
+  p { text-wrap: pretty; }
+  button:enabled, select:enabled { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--color-royal);
+  }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

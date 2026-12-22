@@ -1,0 +1,98 @@
+import type { ApproachStep } from '../types/cms'
+
+/**
+ * Initial editable agency approach workflow cards.
+ * Uses the approved brand palette and distinct geometric artworks.
+ */
+export const defaultApproachSteps: ApproachStep[] = [
+  {
+    id: 'approach-step-01',
+    stepNumber: '01',
+    title: "Discover",
+    description:
+      "Learn your brand, audience and goal.",
+    backgroundColor: { kind: 'token', token: 'lavender' },
+    textColor: { kind: 'token', token: 'ink' },
+    artworkKind: 'triangle',
+    customArtwork: null,
+    artworkAlt: 'Geometric discovery triangle accent',
+    desktopLane: 'left',
+    mobileAlign: 'left',
+    entranceDirection: 'lower-left',
+    animationIntensity: 1,
+    displayOrder: 0,
+    visible: true,
+  },
+  {
+    id: 'approach-step-02',
+    stepNumber: '02',
+    title: "Plan",
+    description:
+      "Pick a visual look and map the shoot.",
+    backgroundColor: { kind: 'token', token: 'electric' },
+    textColor: { kind: 'token', token: 'white' },
+    artworkKind: 'orbital',
+    customArtwork: null,
+    artworkAlt: 'Strategic geometric orbital composition',
+    desktopLane: 'right',
+    mobileAlign: 'right',
+    entranceDirection: 'lower-right',
+    animationIntensity: 1,
+    displayOrder: 1,
+    visible: true,
+  },
+  {
+    id: 'approach-step-03',
+    stepNumber: '03',
+    title: "Produce",
+    description:
+      "Design, shoot and cut the work.",
+    backgroundColor: { kind: 'token', token: 'lime' },
+    textColor: { kind: 'token', token: 'ink' },
+    artworkKind: 'prism',
+    customArtwork: null,
+    artworkAlt: 'Creative production prism visual',
+    desktopLane: 'center',
+    mobileAlign: 'left',
+    entranceDirection: 'lower-center',
+    animationIntensity: 1,
+    displayOrder: 2,
+    visible: true,
+  },
+  {
+    id: 'approach-step-04',
+    stepNumber: '04',
+    title: "Refine",
+    description:
+      "Review drafts together and tweak details.",
+    backgroundColor: { kind: 'token', token: 'coral' },
+    textColor: { kind: 'token', token: 'ink' },
+    artworkKind: 'reticle',
+    customArtwork: null,
+    artworkAlt: 'Precision editing geometric reticle',
+    desktopLane: 'left',
+    mobileAlign: 'right',
+    entranceDirection: 'left',
+    animationIntensity: 1,
+    displayOrder: 3,
+    visible: true,
+  },
+  {
+    id: 'approach-step-05',
+    stepNumber: '05',
+    title: "Launch",
+    description:
+      "Hand over final files and go live.",
+    backgroundColor: { kind: 'token', token: 'violet' },
+    textColor: { kind: 'token', token: 'ink' },
+    artworkKind: 'growth',
+    customArtwork: null,
+    artworkAlt: 'Growth-inspired geometric arc visual',
+    desktopLane: 'right',
+    mobileAlign: 'left',
+    entranceDirection: 'right',
+    animationIntensity: 1,
+    displayOrder: 4,
+    visible: true,
+  },
+]

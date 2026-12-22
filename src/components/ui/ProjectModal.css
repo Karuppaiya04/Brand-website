@@ -1,0 +1,221 @@
+.sw-dialog {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sw-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.sw-dialog[open] {
+  display: grid;
+  place-items: center;
+  animation: sw-modal-in 0.34s var(--ease-studio) both;
+}
+
+@keyframes sw-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+.sw-dialog-card {
+  width: min(100%, 66rem);
+  border-radius: 1.5rem;
+  background: var(--color-panel);
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+}
+
+.sw-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.sw-dialog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.sw-dialog-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--color-electric) 32%, var(--color-panel));
+  color: var(--color-lavender);
+  border: 1px solid color-mix(in srgb, var(--color-violet) 42%, transparent);
+}
+
+.sw-dialog-sample {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.sw-dialog-close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
+  color: var(--color-white);
+  flex-shrink: 0;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.sw-dialog-close:hover {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  border-color: var(--color-lime);
+}
+
+.sw-dialog-stage {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+}
+
+.sw-dialog-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sw-dialog-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.sw-dialog-thumb {
+  width: 5.5rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+
+.sw-dialog-thumb[aria-current='true'] {
+  opacity: 1;
+  border-color: var(--color-lime);
+}
+
+.sw-dialog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sw-dialog-body {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .sw-dialog-body {
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: start;
+  }
+}
+
+.sw-dialog-desc {
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.sw-dialog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sw-dialog-tags span {
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-white) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+  color: var(--color-white);
+}
+
+.sw-archive-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 42rem) {
+  .sw-archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .sw-archive-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sw-archive-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 1.1rem;
+  background: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+
+.sw-archive-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #0d0d15;
+  display: grid;
+  place-items: center;
+}
+
+.sw-archive-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sw-archive-thumb[data-portrait='true'] img {
+  object-fit: contain;
+}

@@ -1,0 +1,37 @@
+﻿html:has(.fe,.fe-hidden,#root > div > .ics-footer:only-child) { background:#08080c }
+.fe { display:grid; grid-template-columns:360px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); height:100dvh; background:#101018; font:14px/1.5 var(--font-sans); accent-color:#daff55 }
+.fe-head,.fe-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.fe-head { grid-column:1/-1; padding:16px 24px; border-bottom:1px solid #393940 }
+.fe-head h1 { font-size:26px; margin-right:auto }
+.fe-head span,.fe aside p { color:#b5b5c2 }
+.fe aside { background:#08080c; padding:20px; overflow:auto }
+.fe aside p { margin-bottom:18px }
+.fe details { border-top:1px solid #393940; padding:6px 0 }
+.fe details details { padding-left:8px }
+.fe summary { padding:12px 0; cursor:pointer; font-weight:700 }
+.fe details[open] > summary { color:#daff55 }
+.fe label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px }
+.fe label:has(input[type=text]) { display:grid; grid-template-columns:100% }
+.fe :is(input,select,button,a) { padding:8px; background:#1c1c29; border:1px solid #393940; border-radius:8px; min-width:0 }
+.fe input[type=number] { width:90px }
+.fe input[type=color] { height:40px; padding:2px }
+.fe input[type=checkbox] { width:20px; height:20px }
+.fe button,.fe a { padding:10px; margin:3px 2px; font-weight:700 }
+.fe button:hover,.fe a:hover { border-color:#daff55 }
+.fe button:disabled { opacity:.45 }
+.fe .fe-save,.fe [aria-pressed=true] { background:#daff55; color:#08080c }
+.fe-preview { display:flex; flex-direction:column; align-items:center; gap:16px; padding:16px }
+.fe-stage { flex:1; width:100%; position:relative; overflow:hidden }
+.fe-stage iframe { position:absolute; left:50%; translate:-50%; transform-origin:top center; max-width:none; border-radius:14px }
+.fe-toggle { display:none }
+.fe-hidden { padding:32px }
+@media(max-width:800px){
+  .fe { grid-template-columns:minmax(0,1fr) }
+  .fe-head { padding:10px; gap:4px }
+  .fe-head h1 { font-size:19px }
+  .fe-head span { order:3; width:100%; font-size:12px }
+  .fe-toggle { display:block }
+  .fe-preview { padding:8px }
+  .fe[data-view=false] .fe-preview,.fe[data-view=true] aside { display:none }
+  .fe button,.fe a { font-size:13px; padding:10px 7px }
+}
