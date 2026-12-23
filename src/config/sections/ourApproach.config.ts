@@ -45,7 +45,7 @@ export const ourApproachConfig: OurApproachSectionConfig = {
     backgroundHeadingOpacity: 0.14,
     showGeometricAccents: true,
     artworkSizePx: 40,
-    showProgressIndicator: true,
+    showProgressIndicator: false,
   },
   desktop: {
     visible: true,

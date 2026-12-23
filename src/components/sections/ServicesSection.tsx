@@ -357,7 +357,7 @@ export function ServicesSection({ config: rawConfig }: ServicesSectionProps) {
             <span className="svc-line svc-line-circled">
               <span className="svc-circle-pill">{config.content.headingLine1}</span>
             </span>
-            <span className="svc-line">
+            <span className="svc-line svc-line-sub">
               <span>
                 {config.content.headingLine2Prefix}
                 <span className="svc-heading-accent">{config.content.headingLine2Highlight}</span>

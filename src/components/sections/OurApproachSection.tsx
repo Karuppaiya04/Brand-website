@@ -70,8 +70,6 @@ export function OurApproachSection({ config: rawConfig }: OurApproachSectionProp
   )
 
   const stageRef = useRef<HTMLDivElement>(null)
-  const progressFillRef = useRef<HTMLDivElement>(null)
-  const counterRef = useRef<HTMLSpanElement>(null)
 
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
@@ -134,15 +132,15 @@ export function OurApproachSection({ config: rawConfig }: OurApproachSectionProp
           stage,
           visibleSteps,
           config,
-          progressFillRef.current,
-          counterRef.current,
+          null,
+          null,
         )
       } else {
         initFlowApproachMotion(
           stage,
           config,
-          progressFillRef.current,
-          counterRef.current,
+          null,
+          null,
           visibleSteps.length,
         )
       }
@@ -234,20 +232,6 @@ export function OurApproachSection({ config: rawConfig }: OurApproachSectionProp
                 {config.content.description}
               </p>)}
             </div>
-
-            {config.design.showProgressIndicator && visibleSteps.length > 0 && (
-              <div className="ap-progress-box" data-ap-reveal="" aria-hidden="true">
-                <div className="ap-step-counter">
-                  <span ref={counterRef} className="!text-white">
-                    01
-                  </span>{' '}
-                  <span>/ {String(visibleSteps.length).padStart(2, '0')}</span>
-                </div>
-                <div className="ap-progress-track">
-                  <div ref={progressFillRef} className="ap-progress-fill" />
-                </div>
-              </div>
-            )}
           </div>
         </Container>
 
