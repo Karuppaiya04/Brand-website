@@ -1,9 +1,11 @@
 import {
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
   type FormEvent,
+  type Ref,
 } from 'react'
 import {
   buildEnquiryBriefText,
@@ -32,10 +34,15 @@ import { ProjectDescription } from './ProjectDescription'
 import { ServiceSelection } from './ServiceSelection'
 import { TimelineSelection } from './TimelineSelection'
 
+export interface ProjectEnquiryFormHandle {
+  bookStrategyCall: () => void
+}
+
 interface ProjectEnquiryFormProps {
   content: ContactEnquirySectionConfig['content']
   design: ContactEnquirySectionConfig['design']
   animation: ContactEnquirySectionConfig['animation']
+  actionsRef?: Ref<ProjectEnquiryFormHandle>
   customSubmitHandler?: (
     payload: ProjectEnquiryPayload,
   ) => Promise<EnquirySubmissionResult>
@@ -77,6 +84,7 @@ export function ProjectEnquiryForm({
   content,
   design,
   animation,
+  actionsRef,
   customSubmitHandler,
   forceProductionMode = false,
   onConfirmedSuccessVisual,
@@ -88,6 +96,22 @@ export function ProjectEnquiryForm({
   const [errors, setErrors] = useState<ContactValidationErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [outcome, setOutcome] = useState<ContactFormOutcome>({ kind: 'idle' })
+
+  useImperativeHandle(actionsRef, () => ({
+    bookStrategyCall: () => {
+      setFormState((prev) => ({
+        ...prev,
+        projectDescription: prev.projectDescription.trim()
+          ? prev.projectDescription
+          : 'Looking to book a 1:1 Strategy Call with ICS — ',
+      }))
+      const msgEl = formRef.current?.querySelector<HTMLTextAreaElement>(
+        '#ct-input-project-description',
+      )
+      msgEl?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      msgEl?.focus({ preventScroll: true })
+    },
+  }), [])
   const [lastValidatedPayload, setLastValidatedPayload] =
     useState<ProjectEnquiryPayload | null>(null)
 

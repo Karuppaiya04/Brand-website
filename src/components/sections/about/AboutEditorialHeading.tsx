@@ -16,8 +16,8 @@ export function AboutEditorialHeading({ lines }: AboutEditorialHeadingProps) {
           className={[
             'au-heading-line',
             line.isHighlighted ? 'is-highlighted' : '',
-            line.breakBeforeDesktop || index === 0 ? 'au-break-desktop' : 'au-inline-desktop',
-            line.breakBeforeMobile || index === 0 ? 'au-break-mobile' : 'au-inline-mobile',
+            line.breakBeforeDesktop && index > 0 ? 'au-break-desktop' : 'au-inline-desktop',
+            line.breakBeforeMobile && index > 0 ? 'au-break-mobile' : 'au-inline-mobile',
           ]
             .filter(Boolean)
             .join(' ')}

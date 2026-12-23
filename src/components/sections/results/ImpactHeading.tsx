@@ -12,16 +12,14 @@ export function ImpactHeading({ content, align }: ImpactHeadingProps) {
     <div className="ri-head" data-align={align}>
       {content.showHeading && (
         <h2 id="ri-heading" className="ri-heading">
-          {content.headingLine1 && (
-            <span className="ri-line">
-              <span>{content.headingLine1}</span>
+          <span className="ri-line">
+            <span>
+              {content.headingLine1 ? `${content.headingLine1} ` : ''}
+              {content.headingHighlight && (
+                <span className="ri-heading-highlight">{content.headingHighlight}</span>
+              )}
             </span>
-          )}
-          {content.headingHighlight && (
-            <span className="ri-line">
-              <span className="ri-heading-highlight">{content.headingHighlight}</span>
-            </span>
-          )}
+          </span>
         </h2>
       )}
 

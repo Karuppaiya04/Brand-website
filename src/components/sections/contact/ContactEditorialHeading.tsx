@@ -20,24 +20,18 @@ export function ContactEditorialHeading({
       {showHeading && (
         <h2 id="contact-heading" className="ct-heading">
           {headingLine1 && (
-            <span className="ct-heading-line">
-              <span className="ct-heading-line-inner" data-ct-heading-line>
-                {headingLine1}
-              </span>
+            <span className="ct-heading-inline" data-ct-heading-line>
+              {headingLine1}{' '}
             </span>
           )}
           {headingLine2 && (
-            <span className="ct-heading-line">
-              <span className="ct-heading-line-inner" data-ct-heading-line>
-                {headingLine2}
-              </span>
+            <span className="ct-heading-inline" data-ct-heading-line>
+              {headingLine2}{' '}
             </span>
           )}
           {headingHighlight && (
-            <span className="ct-heading-line is-highlighted">
-              <span className="ct-heading-line-inner" data-ct-heading-line>
-                {headingHighlight}
-              </span>
+            <span className="ct-heading-inline is-highlighted" data-ct-heading-line>
+              {headingHighlight}
             </span>
           )}
         </h2>

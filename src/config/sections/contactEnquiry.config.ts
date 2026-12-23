@@ -53,7 +53,7 @@ export const contactEnquiryConfig: ContactEnquirySectionConfig = {
     headingHighlight: "Let's talk.",
     description:
       "Send a quick note about what you're building and we'll get right back to you.",
-    supportingStatement: 'Tell us what you need or just say hello.',
+    supportingStatement: 'Looking for a One-Time Strategy Call instead?',
     showServiceSelection: true,
     serviceSelectionMode: 'select',
     serviceSelectPlaceholder: 'Select a service (optional)',
@@ -202,9 +202,9 @@ export const contactEnquiryConfig: ContactEnquirySectionConfig = {
     fieldSpacingPx: 12,
     pillPaddingY: 6,
     pillPaddingX: 11,
-    showArtwork: false,
+    showArtwork: true,
     artworkSizePx: 30,
-    blockOrder: ['heading', 'artwork', 'form', 'contact_info'],
+    blockOrder: ['heading', 'form', 'artwork', 'contact_info'],
   },
   animation: {
     enabled: true,

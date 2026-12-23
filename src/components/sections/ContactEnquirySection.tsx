@@ -12,7 +12,10 @@ import type { ContactEnquirySectionConfig } from '../../types/cms'
 import { ContactEditorialHeading } from './contact/ContactEditorialHeading'
 import { ContactGradientArtwork } from './contact/ContactGradientArtwork'
 import { ContactInformation } from './contact/ContactInformation'
-import { ProjectEnquiryForm } from './contact/ProjectEnquiryForm'
+import {
+  ProjectEnquiryForm,
+  type ProjectEnquiryFormHandle,
+} from './contact/ProjectEnquiryForm'
 import {
   initContactMotion,
   triggerContactSuccessCelebration,
@@ -50,6 +53,7 @@ export function ContactEnquirySection({
   const safeConfig = sanitizeContactEnquiryConfig(config)
   const { content, design, desktop, mobile, animation } = safeConfig
   const sectionRef = useRef<HTMLElement>(null)
+  const enquiryFormActionsRef = useRef<ProjectEnquiryFormHandle>(null)
 
   useEffect(() => {
     const root = sectionRef.current
@@ -154,6 +158,7 @@ export function ContactEnquirySection({
                 supportingStatement={content.supportingStatement}
                 gradientAnimated={animation.enableGradientAnimation}
                 hideOnMobile={!mobile.showArtwork}
+                onBookStrategyCall={() => enquiryFormActionsRef.current?.bookStrategyCall()}
               />
             </div>
 
@@ -171,6 +176,7 @@ export function ContactEnquirySection({
               content={content}
               design={design}
               animation={animation}
+              actionsRef={enquiryFormActionsRef}
               customSubmitHandler={customSubmitHandler}
               forceProductionMode={forceProductionMode}
               onConfirmedSuccessVisual={() => {

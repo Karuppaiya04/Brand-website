@@ -198,6 +198,21 @@
   display: inline-block;
 }
 
+.svc-line-circled {
+  overflow: visible;
+  padding-block: 0.08em 0.2em;
+}
+
+.svc-circle-pill {
+  display: inline-block;
+  padding: 0.08em 0.44em 0.12em;
+  border: 2px solid var(--svc-accent, var(--color-lime));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--svc-accent, var(--color-lime)) 9%, transparent);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--svc-accent, var(--color-lime)) 10%, transparent);
+  transform: rotate(-1deg);
+}
+
 .svc-heading-accent {
   color: var(--svc-accent);
 }
