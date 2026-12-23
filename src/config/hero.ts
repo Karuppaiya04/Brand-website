@@ -1,5 +1,5 @@
-﻿import camera from '../assets/images/camera-1254.webp'
-import cameraSmall from '../assets/images/camera-720.webp'
+import camera from '../assets/images/hero-workstation-1254.webp'
+import cameraSmall from '../assets/images/hero-workstation-720.webp'
 import reel from '../assets/video/studio-preview.mp4'
 
 export const hero = {

@@ -24,10 +24,11 @@
 .hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: 54% 46%;
+  grid-template-columns: 52% 48%;
   align-items: center;
-  min-height: max(82svh, 35rem);
-  padding-block: calc(var(--ics-height) + .85rem) 2.5rem;
+  gap: clamp(.75rem, 2vw, 2rem);
+  min-height: 100svh;
+  padding-block: calc(var(--ics-height) + .5rem) clamp(1rem, 2.5svh, 2rem);
 }
 .hero-copy { position: relative; z-index: 2; }
 .hero-label {
@@ -87,7 +88,7 @@
 .hero-start svg, .hero-play span { transition: transform .34s var(--ease-studio), background .34s, color .34s; }
 .hero-start:hover svg { transform: rotate(45deg); }
 .hero-play { font-weight: 700; gap: .8em; min-height: 48px; transition: scale .2s; }
-.hero-play span, .hero-scroll {
+.hero-play span {
   display: grid;
   place-items: center;
   width: 3em;
@@ -96,21 +97,23 @@
   border-radius: 50%;
 }
 .hero-play svg { margin-left: 2px; }
-.hero-play:hover span, .hero-scroll:hover { background: var(--color-lime); color: var(--color-deep); transform: scale(1.08); }
+.hero-play:hover span { background: var(--color-lime); color: var(--color-deep); transform: scale(1.08); }
 .hero-scene {
   position: relative;
-  width: 112%;
-  margin-left: -4%;
+  width: min(104%, calc(100svh - var(--ics-height) - 2rem));
+  max-width: 42rem;
+  margin-inline: auto;
   aspect-ratio: 1;
   isolation: isolate;
   pointer-events: none;
 }
 .hero-camera {
   position: absolute;
+  display: block;
   width: 100%;
+  height: auto;
   inset: 3% 0 auto;
-  mask-image: linear-gradient(to bottom, black 64%, transparent 100%), linear-gradient(to left,transparent,black 6%);
-  mask-composite: intersect;
+  filter: drop-shadow(0 28px 42px rgba(4, 3, 48, 0.34));
 }
 .hero-layer { position: absolute; }
 .hero-disc {
@@ -174,46 +177,38 @@
 }
 .hero-seal img { width: 49%; filter: brightness(0) invert(1); }
 @keyframes studio-orbit { to { transform: rotate(360deg); } }
-.hero-base {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-
-.hero-scroll { width: 44px; height: 44px; color: var(--color-deep); background: var(--color-white); }
-.ics-hero:last-child .hero-scroll { display: none; }
-.hero-scroll svg { animation: hero-drift 1.8s ease-in-out infinite alternate; }
-@media (min-width: 761px) and (max-width: 1023px) {
-  .hero-inner { min-height: 34rem; }
+@media (min-width: 861px) and (max-width: 1080px) {
   .hero-description { max-width: 88%; }
   .hero-controls { font-size: .84rem; gap: .9rem; }
   .hero-chip { font-size: .65rem; }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .hero-inner {
-    display: flex; flex-direction: column; align-items: stretch;
-    padding: calc(var(--ics-height) + .75rem) 0 .5rem;
-    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: stretch;
+    gap: clamp(.5rem, 1.5svh, 1.25rem);
+    min-height: 100svh;
+    padding: calc(var(--ics-height) + .5rem) 0 clamp(.75rem, 2.5svh, 1.75rem);
   }
-  .hero-copy { max-width: 34rem; width: 100%; margin: auto; }
-  .hero-copy h1 { font-size: min(11.4vw, 3.25rem); }
-  .hero-label { margin-bottom: .85rem; font-size: .65rem; }
-  .hero-description { max-width: 30em; font-size: clamp(.88rem,3.6vw,.98rem); margin-block: 1rem .95rem; }
-  .hero-controls { font-size: clamp(.76rem, 3.4vw, .98rem); gap: 3.5vw; }
+  .hero-copy { max-width: 36rem; width: 100%; margin: 0 auto; }
+  .hero-copy h1 { font-size: min(10.8vw, 3.25rem); }
+  .hero-label { margin-bottom: .75rem; font-size: .65rem; }
+  .hero-description { max-width: 30em; font-size: clamp(.88rem, 3.4vw, 1rem); margin-block: clamp(.65rem, 1.8svh, 1rem); }
+  .hero-controls { font-size: clamp(.76rem, 3.2vw, .98rem); gap: 3.5vw; }
   .hero-start.studio-button { padding-inline: 1.1em; gap: .6em; min-height: 44px; }
   .hero-start svg { width: 1.4em; }
   .hero-play { gap: .55em; min-height: 44px; }
-  .hero-scene { width: min(86%, 22rem); margin: .85rem auto 0; align-self: center; }
-  .hero-chip { font-size: clamp(.6rem,2.65vw,.84rem); }
-  .hero-design { right: 1%; }
+  .hero-scene {
+    width: min(94%, 27rem, max(14.5rem, calc(100svh - var(--ics-height) - 18.5rem)));
+    max-width: 100%;
+    margin: 0 auto;
+    align-self: center;
+  }
+  .hero-chip { font-size: clamp(.6rem, 2.5vw, .84rem); }
+  .hero-design { right: 1%; top: 58%; }
   .hero-film { left: 0; top: 13%; }
-  .hero-seal { width: 24%; right: 13%; }
-  .hero-base { display: none; }
-  
-  
+  .hero-seal { width: 22%; right: 13%; bottom: 4%; }
 }
 

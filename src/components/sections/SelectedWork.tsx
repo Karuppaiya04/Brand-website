@@ -113,7 +113,6 @@ function ProjectCard({
       <div className="sw-media-frame">
         <div className="sw-media-top-badges">
           <span className="sw-cat-pill">{categoryLabel}</span>
-          {project.isPlaceholder && <span className="sw-sample-pill">Sample</span>}
         </div>
 
         <div className="sw-media-reveal">

@@ -8,7 +8,7 @@ export function heroMotion(root: HTMLElement, compact: boolean) {
     .from('.hero-camera', compact ? { opacity: 0, y: 14 } :
       { clipPath: 'inset(100% 0 0 0)', ease: 'power3.inOut', duration: .85 }, .37)
     .from('.hero-layer', { opacity: 0, scale: .74, rotate: -9, stagger: .045 }, .57)
-    .from('.hero-description, .hero-controls, .hero-base', { opacity: 0, y: 16, stagger: .09 }, .81)
+    .from('.hero-description, .hero-controls', { opacity: 0, y: 16, stagger: .09 }, .81)
   if (compact) return
 
   const scene = root.querySelector<HTMLElement>('.hero-scene')!

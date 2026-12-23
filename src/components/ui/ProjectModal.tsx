@@ -47,9 +47,6 @@ export function ProjectDetailModal({ project, categoryLabel, onClose }: ProjectD
           <div>
             <div className="sw-dialog-meta">
               <span className="sw-dialog-badge">{categoryLabel}</span>
-              {project.isPlaceholder && (
-                <span className="sw-dialog-sample">Sample Studio Showcase</span>
-              )}
             </div>
             <h3 id="sw-project-modal-title">{project.title}</h3>
           </div>
@@ -229,7 +226,6 @@ export function AllWorkModal({
                   <span className="font-bold uppercase tracking-wider text-[var(--color-violet)]">
                     {categoryLabel(project.categorySlug)}
                   </span>
-                  {project.isPlaceholder && <span>Sample</span>}
                 </div>
                 <h4 className="font-[var(--font-display)] text-lg font-bold leading-snug">
                   {project.title}

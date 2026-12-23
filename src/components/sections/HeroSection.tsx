@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ArrowDown, ArrowUpRight, Clapperboard, Layers, PenTool, Play, Sparkles, Video } from 'lucide-react'
+import { ArrowUpRight, Clapperboard, Layers, PenTool, Play, Sparkles, Video } from 'lucide-react'
 import { Container } from '../layout/Layout'
 import { ButtonLink } from '../ui/Button'
 import { VideoModal } from '../ui/VideoModal'
@@ -139,23 +139,6 @@ export function HeroSection({
           </div>
         </div>
         <Visual content={content} />
-        {content.showScrollCue && (
-          <div className="hero-base">
-            <button
-              className="hero-scroll"
-              aria-label="Scroll to next section"
-              onClick={() =>
-                document.getElementById('work')?.scrollIntoView({
-                  behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? 'instant'
-                    : 'smooth',
-                })
-              }
-            >
-              <ArrowDown size={19} />
-            </button>
-          </div>
-        )}
       </Container>
       {playing && videoUrl && (
         <VideoModal

@@ -187,8 +187,20 @@ export function CreativeFooter({ config = footerConfig }: { config?: FooterConfi
           {v.heading && <span className="ft-intro-line">{c.heading}</span>}
           {v.highlight && <span className="ft-intro-line highlight">{c.highlight}</span>}
         </h2>
-        {v.button && available(c.destination) && <a href={c.destination} className="ft-talk" aria-label={c.ctaLabel || c.heading}
-          data-magnet={a.magneticCTA || undefined} onClick={e => follow(e)}><ArrowUpRight aria-hidden="true" /></a>}
+        {v.button && available(c.destination) && (
+          <a
+            href={c.destination}
+            className="ft-talk"
+            aria-label={c.ctaLabel || c.heading}
+            data-magnet={a.magneticCTA || undefined}
+            onClick={e => follow(e)}
+          >
+            {c.ctaLabel && <span className="ft-talk-label">{c.ctaLabel}</span>}
+            <span className="ft-talk-arrow" aria-hidden="true">
+              <ArrowUpRight />
+            </span>
+          </a>
+        )}
       </div>}
       <div className="ft-grid" style={{ '--cols': Math.max(cols, 1) } as CSSProperties}>
         {v.introduction && <div className="ft-column ft-intro">
