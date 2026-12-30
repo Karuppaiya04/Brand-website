@@ -19,7 +19,7 @@ export const servicesConfig: ServicesSectionConfig = {
   displayOrder: 3,
   content: {
     eyebrow: 'OUR EXPERTISE',
-    showSparkleIcon: true,
+    showSparkleIcon: false,
     headingLine1: 'What we do.',
     headingLine2Prefix: '',
     headingLine2Highlight: 'How we create.',
@@ -31,7 +31,7 @@ export const servicesConfig: ServicesSectionConfig = {
   design: {
     visible: true,
     backgroundColor: { kind: 'token', token: 'ink' },
-    gradientPreset: 'brand',
+    gradientPreset: 'none',
     headingColor: { kind: 'token', token: 'white' },
     bodyColor: { kind: 'token', token: 'muted' },
     accentColor: { kind: 'token', token: 'lime' },

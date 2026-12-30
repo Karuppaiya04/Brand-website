@@ -14,7 +14,7 @@ function clamp(value: number, min: number, max: number): number {
 export const resultsImpactConfig: ResultsImpactSectionConfig = {
   id: 'results-impact',
   type: 'results_impact',
-  visible: true,
+  visible: false,
   displayOrder: 7,
   content: {
     showHeading: true,

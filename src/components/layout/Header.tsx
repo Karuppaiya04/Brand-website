@@ -40,7 +40,7 @@ function buildDefaultNavItems(): NavLinkItem[] {
   return destinations.map((name) => ({
     id: `nav-${name.toLowerCase()}`,
     label: name,
-    href: `#${name.toLowerCase()}`,
+    href: `#${name.toLowerCase() === 'approach' ? 'process' : name.toLowerCase()}`,
     targetType: 'anchor',
     openInNewTab: false,
   }))

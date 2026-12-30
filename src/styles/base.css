@@ -1,4 +1,4 @@
-﻿/* Tailwind Preflight supplies the element reset and border-box sizing. */
+/* Tailwind Preflight supplies the element reset and border-box sizing. */
 @layer base {
   html {
     background: var(--color-deep);

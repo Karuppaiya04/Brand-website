@@ -9,10 +9,10 @@ export function servicesMotion(
   const cleanups: Array<() => void> = []
 
   if (settings.enableEntrance) {
-    const dur = compact ? Math.min(0.65, settings.durationSec * 0.68) : settings.durationSec
+    const dur = compact ? 0.36 : 0.48
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
-      scrollTrigger: { trigger: root, start: 'top 84%', once: true },
+      scrollTrigger: { trigger: root, start: 'top 94%', once: true },
     })
 
     const eyebrow = root.querySelectorAll('.svc-eyebrow')
@@ -27,7 +27,7 @@ export function servicesMotion(
     if (eyebrow.length) {
       tl.from(
         eyebrow,
-        { opacity: 0, y: compact ? 10 : 16, duration: dur * 0.45, clearProps: 'transform,opacity' },
+        { opacity: 0.72, y: 8, duration: dur * 0.55, clearProps: 'transform,opacity' },
         0,
       )
     }
@@ -35,52 +35,52 @@ export function servicesMotion(
       tl.from(
         sparkle,
         {
-          opacity: 0,
-          scale: 0.4,
-          rotation: -45,
+          opacity: 0.6,
+          scale: 0.7,
           duration: dur * 0.5,
           clearProps: 'transform,opacity',
         },
-        0.05,
+        0.04,
       )
     }
     if (lines.length) {
       tl.from(
         lines,
         {
-          yPercent: 110,
-          duration: dur * 0.68,
-          stagger: 0.09,
-          clearProps: 'transform',
+          yPercent: 28,
+          opacity: 0.8,
+          duration: dur * 0.72,
+          stagger: 0.06,
+          clearProps: 'transform,opacity',
         },
-        0.1,
+        0.06,
       )
     }
     if (highlight.length && !compact) {
       tl.from(
         highlight,
-        { opacity: 0.3, xPercent: -4, duration: dur * 0.55, clearProps: 'transform,opacity' },
-        0.24,
+        { opacity: 0.75, duration: dur * 0.5, clearProps: 'opacity' },
+        0.12,
       )
     }
     if (desc.length) {
       tl.from(
         desc,
-        { opacity: 0, y: compact ? 12 : 18, duration: dur * 0.55, clearProps: 'transform,opacity' },
-        0.28,
+        { opacity: 0.75, y: 10, duration: dur * 0.6, clearProps: 'transform,opacity' },
+        0.14,
       )
     }
     if (cards.length) {
       tl.from(
         cards,
         {
-          opacity: 0,
-          y: compact ? 18 : 34,
-          duration: dur * 0.65,
-          stagger: settings.staggerSec,
+          opacity: 0.82,
+          y: compact ? 10 : 18,
+          duration: dur * 0.75,
+          stagger: Math.min(0.04, settings.staggerSec),
           clearProps: 'transform,opacity',
         },
-        0.34,
+        0.16,
       )
     }
     if (artNodes.length) {

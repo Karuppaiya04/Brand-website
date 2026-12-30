@@ -4,10 +4,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  background:
-    radial-gradient(56% 48% at 86% 14%, color-mix(in srgb, var(--color-electric) 20%, transparent), transparent 72%),
-    radial-gradient(50% 44% at 14% 86%, color-mix(in srgb, var(--color-deep) 22%, transparent), transparent 74%),
-    var(--au-bg, #08080c);
+  background: var(--au-bg, #08080c);
   color: var(--au-text, #ffffff);
   padding-top: var(--au-pad-top-mobile, 64px);
   padding-bottom: var(--au-pad-bottom-mobile, 68px);
@@ -357,7 +354,7 @@
 }
 
 .au-cta-button.is-primary {
-  background: var(--au-button-bg, #daff55);
+  background: var(--au-button-bg, #f67040);
   color: var(--au-button-text, #08080c);
   border: 1px solid transparent;
 }
@@ -369,19 +366,19 @@
 }
 
 .au-cta-button.is-secondary {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--au-heading-color, #ffffff);
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .au-cta-button.is-secondary:hover,
 .au-cta-button.is-secondary:focus-visible {
-  border-color: var(--au-highlight-color, #daff55);
-  color: var(--au-highlight-color, #daff55);
+  border-color: var(--au-highlight-color, #f67040);
+  color: var(--au-highlight-color, #f67040);
 }
 
 .au-cta-button:focus-visible {
-  outline: 2px solid var(--au-highlight-color, #daff55);
+  outline: 2px solid var(--au-highlight-color, #f67040);
   outline-offset: 3px;
 }
 
@@ -413,7 +410,7 @@
 
 .au-cta-button.is-secondary:hover .au-cta-arrow,
 .au-cta-button.is-secondary:focus-visible .au-cta-arrow {
-  background: var(--au-highlight-color, #daff55);
+  background: var(--au-highlight-color, #f67040);
   color: #08080c;
 }
 

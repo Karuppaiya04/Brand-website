@@ -66,9 +66,9 @@ export const defaultFooterGroups: FooterGroup[] = [
     'Explore',
     [
       footerLink('exp-home', 'Home', '#home'),
-      footerLink('exp-about', 'About Us', '#about-us'),
       footerLink('exp-work', 'Our Work', '#work'),
-      footerLink('exp-approach', 'Our Approach', '#about'),
+      footerLink('exp-services', 'Services', '#services'),
+      footerLink('exp-approach', 'Our Approach', '#process'),
       footerLink('exp-contact', 'Contact', '#contact'),
     ],
     { width: 1, fullMobile: false, accordion: true, open: false },

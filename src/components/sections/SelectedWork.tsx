@@ -417,17 +417,6 @@ export function SelectedWork({ config: rawConfig }: SelectedWorkProps) {
       style={sectionStyles}
       aria-labelledby="sw-heading"
     >
-      <div className="sw-aura" aria-hidden="true" />
-
-      {config.animation.enableGeometricAccents && (
-        <div className="sw-geos" aria-hidden="true">
-          <div className="sw-geo sw-geo-triangle" data-depth="12" />
-          <div className="sw-geo sw-geo-circle" data-depth="-10" />
-          <div className="sw-geo sw-geo-semicircle" data-depth="8" />
-          <div className="sw-geo sw-geo-square" data-depth="-14" />
-        </div>
-      )}
-
       <Container>
         <div className="sw-head">
           <div>

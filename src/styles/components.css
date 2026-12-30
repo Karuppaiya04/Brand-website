@@ -1,4 +1,4 @@
-﻿@layer components {
+@layer components {
   .studio-container {
     width: min(var(--container-studio), 100% - 2 * var(--spacing-gutter));
     margin-inline: auto;

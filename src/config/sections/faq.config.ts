@@ -21,7 +21,7 @@ function sanitizeFaqCtaHref(href: string | null | undefined, fallback: string): 
 export const faqConfig: FaqSectionConfig = {
   id: 'faq',
   type: 'faq',
-  visible: true,
+  visible: false,
   displayOrder: 10,
   content: {
     showHeading: true,

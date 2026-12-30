@@ -35,7 +35,7 @@ export const selectedWorkConfig: SelectedWorkSectionConfig = {
   design: {
     visible: true,
     backgroundColor: { kind: 'token', token: 'ink' },
-    gradientPreset: 'brand',
+    gradientPreset: 'none',
     headingColor: { kind: 'token', token: 'white' },
     bodyColor: { kind: 'token', token: 'muted' },
     accentColor: { kind: 'token', token: 'coral' },

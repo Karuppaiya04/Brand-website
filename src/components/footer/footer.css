@@ -17,13 +17,9 @@
   --size-icon: var(--ft-dicon);
   --size-socialAlign: var(--ft-dsocialAlign);
   --size-legalAlign: var(--ft-dlegalAlign);
-  background:
-    radial-gradient(56% 120% at 88% 15%, rgba(246, 112, 64, 0.16), transparent 72%),
-    radial-gradient(50% 110% at 10% 85%, rgba(143, 120, 250, 0.24), transparent 74%),
-    var(--ft-background);
-  border-top: 2px solid transparent;
-  border-image: linear-gradient(90deg, var(--color-deep), var(--color-coral), var(--color-violet), var(--color-lime)) 1;
-  color: var(--ft-heading);
+  background: var(--ft-background);
+  border-top: 1px solid var(--ft-border);
+  color: var(--ft-link);
   padding-block: var(--size-top) var(--size-bottom);
   overflow: clip;
 }
@@ -47,15 +43,15 @@
   min-height:var(--size-button);
   padding:5px 5px 5px 20px;
   border-radius:999px;
-  background:var(--color-coral);
-  color:#08080C;
+  background: var(--color-coral);
+  color: #08080C;
   font-family:var(--font-display);
   font-size:15px;
-  font-weight:700;
+  font-weight:600;
   letter-spacing:-.02em;
   line-height:1;
   white-space:nowrap;
-  transition: background-color .32s var(--ease-studio), color .32s var(--ease-studio), transform .32s var(--ease-studio);
+  transition: background-color .3s var(--ease-studio), color .3s var(--ease-studio), transform .3s var(--ease-studio);
 }
 .ft-talk:hover, .ft-talk:focus-visible {
   background: var(--color-deep);
@@ -67,9 +63,9 @@
   width:calc(var(--size-button) - 10px);
   height:calc(var(--size-button) - 10px);
   border-radius:50%;
-  background:#08080C;
-  color:var(--color-coral);
-  transition: background-color .32s var(--ease-studio), color .32s var(--ease-studio), transform .4s var(--ease-studio);
+  background: #08080C;
+  color: var(--color-coral);
+  transition: background-color .3s var(--ease-studio), color .3s var(--ease-studio), transform .4s var(--ease-studio);
 }
 .ft-talk:hover .ft-talk-arrow, .ft-talk:focus-visible .ft-talk-arrow {
   background: var(--color-lime);

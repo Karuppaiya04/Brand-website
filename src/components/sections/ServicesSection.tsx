@@ -337,21 +337,14 @@ export function ServicesSection({ config: rawConfig }: ServicesSectionProps) {
       style={sectionStyles}
       aria-labelledby="svc-heading"
     >
-      <div className="svc-aura" aria-hidden="true" />
-
-      <div className="svc-geos" aria-hidden="true">
-        <div className="svc-geo svc-geo-triangle" />
-        <div className="svc-geo svc-geo-circle" />
-        <div className="svc-geo svc-geo-semicircle" />
-        <div className="svc-geo svc-geo-square" />
-      </div>
-
       <Container>
         <div className="svc-head">
-          <p className="svc-eyebrow">
-            {config.content.showSparkleIcon && <SparkleGlyph />}
-            <span>{config.content.eyebrow}</span>
-          </p>
+          {config.content.eyebrow && (
+            <p className="svc-eyebrow">
+              {config.content.showSparkleIcon && <SparkleGlyph />}
+              <span>{config.content.eyebrow}</span>
+            </p>
+          )}
 
           <h2 id="svc-heading" className="svc-heading">
             <span className="svc-line svc-line-circled">

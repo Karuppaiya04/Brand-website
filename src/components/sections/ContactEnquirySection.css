@@ -786,7 +786,7 @@
   height: 40px;
   border-radius: 50%;
   background: #08080c;
-  color: var(--ct-btn-bg, #daff55);
+  color: var(--ct-btn-bg, #f67040);
   display: grid;
   place-items: center;
   flex-shrink: 0;

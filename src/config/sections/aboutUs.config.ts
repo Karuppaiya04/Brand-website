@@ -58,7 +58,7 @@ const VALID_MOBILE_ORDER: ReadonlyArray<AboutMobileBlockKey> = [
 export const aboutUsConfig: AboutUsSectionConfig = {
   id: 'about',
   type: 'about_us',
-  visible: true,
+  visible: false,
   displayOrder: 8,
   content: {
     showHeading: true,
@@ -75,8 +75,8 @@ export const aboutUsConfig: AboutUsSectionConfig = {
     secondaryImage: defaultAboutSecondaryImage,
     primaryCta: {
       enabled: true,
-      label: 'Our process',
-      href: '#process',
+      label: 'See our work',
+      href: '#work',
       kind: 'anchor',
       openInNewTab: false,
     },
@@ -111,7 +111,7 @@ export const aboutUsConfig: AboutUsSectionConfig = {
     mutedTextColor: { kind: 'token', token: 'muted' },
     secondaryBgColor: { kind: 'token', token: 'panel' },
     imageFrameBgColor: { kind: 'token', token: 'panel' },
-    showGeometricAccents: true,
+    showGeometricAccents: false,
     accentVisibility: {
       triangle: true,
       circle: true,

@@ -110,7 +110,7 @@ export const contactEnquiryConfig: ContactEnquirySectionConfig = {
   design: {
     visible: true,
     backgroundColor: { kind: 'token', token: 'ink' },
-    gradientPreset: 'brand',
+    gradientPreset: 'none',
     headingColor: { kind: 'token', token: 'white' },
     bodyColor: { kind: 'token', token: 'muted' },
     accentColor: { kind: 'token', token: 'coral' },
@@ -136,7 +136,7 @@ export const contactEnquiryConfig: ContactEnquirySectionConfig = {
     selectedPillBgColor: { kind: 'token', token: 'lime' },
     selectedPillTextColor: { kind: 'token', token: 'ink' },
     showArtworkCanvas: true,
-    showGeometricAccents: true,
+    showGeometricAccents: false,
     accentVisibility: {
       triangle: true,
       circle: true,

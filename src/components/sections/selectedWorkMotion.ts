@@ -6,37 +6,26 @@ export function selectedWorkMotion(root: HTMLElement, compact: boolean) {
 
   if (headerTargets.length > 0) {
     gsap.from(headerTargets, {
-      y: compact ? 16 : 28,
-      opacity: 0,
-      duration: compact ? 0.45 : 0.72,
-      stagger: compact ? 0.04 : 0.08,
+      y: compact ? 12 : 18,
+      opacity: 0.72,
+      duration: compact ? 0.35 : 0.48,
+      stagger: compact ? 0.03 : 0.05,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: root, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: root, start: 'top 94%', once: true },
     })
   }
 
   if (mediaFrames.length > 0) {
-    if (compact) {
-      gsap.from(mediaFrames, {
-        y: 16,
-        opacity: 0,
-        duration: 0.48,
-        stagger: 0.06,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.sw-carousel', start: 'top 90%', once: true },
-      })
-    } else {
-      gsap.from(mediaFrames, {
-        clipPath: 'inset(0 0 100% 0)',
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'power3.inOut',
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: '.sw-carousel', start: 'top 88%', once: true },
-      })
-    }
+    gsap.from(mediaFrames, {
+      y: compact ? 10 : 16,
+      opacity: 0.84,
+      duration: compact ? 0.35 : 0.48,
+      stagger: 0.04,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.sw-carousel', start: 'top 95%', once: true },
+    })
   }
 
   if (compact) return
