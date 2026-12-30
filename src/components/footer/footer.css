@@ -43,19 +43,21 @@
   min-height:var(--size-button);
   padding:5px 5px 5px 20px;
   border-radius:999px;
-  background: var(--color-coral);
-  color: #08080C;
+  background: var(--color-electric);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-family:var(--font-display);
   font-size:15px;
   font-weight:600;
   letter-spacing:-.02em;
   line-height:1;
   white-space:nowrap;
-  transition: background-color .3s var(--ease-studio), color .3s var(--ease-studio), transform .3s var(--ease-studio);
+  transition: background-color .3s var(--ease-studio), color .3s var(--ease-studio), border-color .3s var(--ease-studio), transform .3s var(--ease-studio);
 }
 .ft-talk:hover, .ft-talk:focus-visible {
   background: var(--color-deep);
-  color: var(--color-lime);
+  color: var(--color-white);
+  border-color: var(--color-white);
 }
 .ft-talk-arrow {
   display:grid;
@@ -63,13 +65,13 @@
   width:calc(var(--size-button) - 10px);
   height:calc(var(--size-button) - 10px);
   border-radius:50%;
-  background: #08080C;
-  color: var(--color-coral);
+  background: var(--color-white);
+  color: var(--color-electric);
   transition: background-color .3s var(--ease-studio), color .3s var(--ease-studio), transform .4s var(--ease-studio);
 }
 .ft-talk:hover .ft-talk-arrow, .ft-talk:focus-visible .ft-talk-arrow {
-  background: var(--color-lime);
-  color: #08080C;
+  background: var(--color-white);
+  color: var(--color-deep);
 }
 .ft-talk svg { width:54%; height:54%; stroke-width:1.8; transition:transform .4s var(--ease-studio) }
 .ft-grid { display:flex; flex-wrap:wrap; gap:var(--size-gap) }
@@ -80,12 +82,12 @@
   font-size:var(--size-link); line-height:1.4;
 }
 .ft-intro { --weight:2.5 }
-.ft-intro img { width:var(--size-logoWidth); height:auto; filter: brightness(0); }
+.ft-intro img { width:var(--size-logoWidth); height:auto; filter: brightness(0) invert(1); }
 .ft-intro p { margin-top:8px; max-width:30ch; color:var(--ft-muted); line-height:1.45 }
 .ft-column h3 { color:var(--ft-title); font-size:var(--size-groupTitle); letter-spacing:-.025em; margin-bottom:8px }
 .ft-group button { display:none }
 .ft-link { display:flex; width:fit-content; max-width:100%; padding-block:calc(var(--size-linkGap) / 2); color:var(--ft-link) }
-.ft-link span { background:linear-gradient(var(--color-coral),var(--color-coral)) no-repeat left bottom / 0% 1.5px }
+.ft-link span { background:linear-gradient(var(--color-electric),var(--color-electric)) no-repeat left bottom / 0% 1.5px }
 [data-hover=true] .ft-link span { transition:background-size .32s,color .25s }
 .ft-link:is(:hover,:focus-visible) span { color:var(--ft-hover); background-size:100% 1.5px }
 .ft-contact :is(address,p) { font-style:normal; color:var(--ft-muted); margin-top:10px; white-space:pre-line }

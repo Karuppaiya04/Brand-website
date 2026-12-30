@@ -56,7 +56,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-lime);
+  color: var(--color-violet);
   margin-bottom: 0.65rem;
 }
 
@@ -73,9 +73,9 @@
 }
 
 .svc-modal-close:hover {
-  background: var(--color-lime);
-  color: var(--color-ink);
-  border-color: var(--color-lime);
+  background: var(--color-electric);
+  color: var(--color-white);
+  border-color: var(--color-electric);
 }
 
 .svc-modal-grid {
@@ -130,7 +130,7 @@
 }
 
 .svc-modal-caps svg {
-  color: var(--color-lime);
+  color: var(--color-electric);
   flex-shrink: 0;
 }
 

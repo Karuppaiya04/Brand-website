@@ -15,12 +15,11 @@
   width: 100%;
   overflow-x: clip;
   background:
-    radial-gradient(45% 110% at 22% 50%, color-mix(in srgb, var(--color-coral) 11%, transparent), transparent 72%),
-    radial-gradient(58% 110% at 72% 50%, color-mix(in srgb, var(--color-electric) 20%, transparent), transparent 72%),
+    radial-gradient(58% 110% at 72% 50%, color-mix(in srgb, var(--color-electric) 5%, transparent), transparent 72%),
     var(--tb-bg);
-  border-top: 1px solid color-mix(in srgb, var(--color-violet) 32%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-coral) 28%, transparent);
-  color: var(--color-white);
+  border-top: 1px solid rgba(8, 8, 12, 0.08);
+  border-bottom: 1px solid rgba(8, 8, 12, 0.08);
+  color: var(--color-ink);
   padding: var(--tb-pt) var(--tb-px) var(--tb-pb);
   display: var(--tb-mobile-display, block);
 }
@@ -161,7 +160,7 @@
   max-width: none;
   object-fit: contain;
   opacity: var(--tb-logo-opacity);
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
   transform: scale(1);
   transition:
     opacity 360ms var(--ease-studio),
@@ -229,7 +228,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--color-ink);
 }
 
 .tb-toggle > span {
@@ -238,8 +237,8 @@
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tb-bg) 82%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-white) 16%, transparent);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(8, 8, 12, 0.16);
   backdrop-filter: blur(8px);
   transition:
     color 240ms var(--ease-studio),
@@ -251,8 +250,8 @@
 .tb-toggle:hover > span,
 .tb-toggle:focus-visible > span {
   color: var(--color-white);
-  border-color: color-mix(in srgb, var(--color-lime) 65%, transparent);
-  background: color-mix(in srgb, var(--color-panel) 94%, transparent);
+  border-color: var(--color-electric);
+  background: var(--color-electric);
 }
 
 @keyframes tb-marquee {

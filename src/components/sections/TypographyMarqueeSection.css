@@ -275,9 +275,9 @@
 
 .tm-toggle:hover > span,
 .tm-toggle:focus-visible > span {
-  color: var(--color-lime);
-  border-color: var(--color-lime);
-  background: var(--color-panel);
+  color: var(--color-white);
+  border-color: var(--color-white);
+  background: var(--color-electric);
 }
 
 /* Readable static fallback for reduced motion or disabled animation */

@@ -7,6 +7,7 @@ import { defaultHeroSectionConfig } from '../../services/cmsDefaults'
 import { resolveSafeColor } from '../../config/sections/trustedBrands.config'
 import type { SectionConfig } from '../../types/cms'
 import { useStudioMotion } from '../../hooks/useStudioMotion'
+import { HeroPixelGrid } from './HeroPixelGrid'
 import { heroMotion } from './heroMotion'
 import './HeroSection.css'
 
@@ -46,6 +47,7 @@ export function HeroSection({
       style={customVars}
       aria-labelledby="hero-heading"
     >
+      <HeroPixelGrid containerRef={ref} />
       <Container className="hero-inner">
         <h1 id="hero-heading" className="hero-headline">
           {content.headlineLines.map((line, i) => (

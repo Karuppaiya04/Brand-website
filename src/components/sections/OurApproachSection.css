@@ -83,9 +83,8 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(62% 50% at 50% 45%, color-mix(in srgb, var(--color-deep) 24%, transparent), transparent 72%),
-    radial-gradient(46% 38% at 15% 15%, color-mix(in srgb, var(--color-electric) 14%, transparent), transparent 70%),
-    radial-gradient(42% 38% at 88% 82%, color-mix(in srgb, var(--color-violet) 12%, transparent), transparent 72%);
+    radial-gradient(62% 50% at 50% 45%, color-mix(in srgb, var(--color-electric) 6%, transparent), transparent 72%),
+    radial-gradient(46% 38% at 15% 15%, color-mix(in srgb, var(--color-deep) 5%, transparent), transparent 70%);
 }
 
 /* Subtle decorative geometric shapes */
@@ -99,7 +98,7 @@
 
 .ap-geo {
   position: absolute;
-  opacity: 0.54;
+  opacity: 0.24;
 }
 
 .ap-geo-triangle {
@@ -107,7 +106,7 @@
   aspect-ratio: 1.09;
   left: 6%;
   top: 22%;
-  background: var(--color-lavender);
+  background: var(--color-violet);
   clip-path: polygon(26.5% 0, 100% 64%, 0 100%);
 }
 
@@ -117,8 +116,8 @@
   right: 7%;
   top: 20%;
   border-radius: 50%;
-  background: var(--color-coral);
-  opacity: 0.58;
+  background: var(--color-electric);
+  opacity: 0.14;
 }
 
 .ap-geo-semicircle {
@@ -129,7 +128,7 @@
   border-radius: 100% 100% 0 0 / 200% 200% 0 0;
   background: var(--color-royal);
   transform: rotate(-14deg);
-  opacity: 0.65;
+  opacity: 0.18;
 }
 
 .ap-geo-square {
@@ -137,9 +136,9 @@
   aspect-ratio: 1;
   right: 11%;
   bottom: 11%;
-  background: var(--color-lime);
+  background: var(--color-ink);
   transform: rotate(22deg);
-  opacity: 0.62;
+  opacity: 0.16;
 }
 
 /* Stage Container */
@@ -344,8 +343,8 @@
     --ap-card-title-size: clamp(1.22rem, 1.5vw, 1.48rem);
     --ap-card-desc-size: clamp(0.8125rem, 0.92vw, 0.9rem);
     background:
-      radial-gradient(58% 52% at 50% 42%, color-mix(in srgb, var(--color-electric) 20%, transparent), transparent 72%),
-      radial-gradient(45% 44% at 18% 82%, color-mix(in srgb, var(--color-deep) 22%, transparent), transparent 74%);
+      radial-gradient(58% 52% at 50% 42%, color-mix(in srgb, var(--color-electric) 5%, transparent), transparent 72%),
+      radial-gradient(45% 44% at 18% 82%, color-mix(in srgb, var(--color-deep) 4%, transparent), transparent 74%);
   }
 
   .ap-stage[data-pinned='false'] .ap-cards-arena {
@@ -480,12 +479,12 @@
   border-radius: var(--ap-card-radius);
   background-color: var(--card-bg);
   color: var(--card-fg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(8, 8, 12, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: .65rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 32px rgba(8, 1, 166, 0.1);
   transition:
     transform 0.42s var(--ease-studio),
     box-shadow 0.42s var(--ease-studio);
@@ -494,7 +493,7 @@
 @media (hover: hover) and (pointer: fine) {
   .ap-card-surface:hover {
     transform: translateY(-5px) scale(1.015);
-    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 22px 44px rgba(8, 1, 166, 0.18);
   }
 }
 

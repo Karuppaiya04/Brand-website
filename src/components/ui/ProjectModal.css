@@ -88,9 +88,9 @@
 }
 
 .sw-dialog-close:hover {
-  background: var(--color-lime);
-  color: var(--color-ink);
-  border-color: var(--color-lime);
+  background: var(--color-electric);
+  color: var(--color-white);
+  border-color: var(--color-electric);
 }
 
 .sw-dialog-stage {
@@ -129,7 +129,7 @@
 
 .sw-dialog-thumb[aria-current='true'] {
   opacity: 1;
-  border-color: var(--color-lime);
+  border-color: var(--color-electric);
 }
 
 .sw-dialog-thumb img {

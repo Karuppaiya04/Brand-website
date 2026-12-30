@@ -348,7 +348,25 @@ export function ServicesSection({ config: rawConfig }: ServicesSectionProps) {
 
           <h2 id="svc-heading" className="svc-heading">
             <span className="svc-line svc-line-circled">
-              <span className="svc-circle-pill">{config.content.headingLine1}</span>
+              <span className="svc-circle-pill">
+                <span>{config.content.headingLine1}</span>
+                <svg
+                  className="svc-hand-oval"
+                  viewBox="0 0 360 118"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    className="svc-hand-oval-path"
+                    d="M 192 103 C 88 106, 12 84, 14 54 C 16 22, 92 8, 198 11 C 296 14, 348 38, 345 64 C 342 88, 286 101, 174 97"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>
             </span>
             <span className="svc-line svc-line-sub">
               <span>

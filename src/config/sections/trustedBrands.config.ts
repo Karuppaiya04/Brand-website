@@ -60,8 +60,8 @@ export const trustedBrandsConfig: TrustedBrandsSectionConfig = {
   },
   design: {
     visible: true,
-    backgroundColor: { kind: 'hex', value: '#08080C' },
-    logoOpacity: 0.72,
+    backgroundColor: { kind: 'token', token: 'white' },
+    logoOpacity: 0.82,
     hoverColorTreatment: 'original',
     edgeFadeEnabled: true,
     edgeFadeWidthPct: 10,

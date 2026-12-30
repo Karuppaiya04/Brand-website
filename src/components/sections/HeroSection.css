@@ -8,6 +8,7 @@
 
 .hero-inner {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -17,6 +18,16 @@
   padding-block: calc(var(--ics-height) + clamp(0.65rem, 2.2svh, 1.75rem))
     clamp(1.75rem, 4.5svh, 3.25rem);
   gap: clamp(0.95rem, 2.5svh, 1.75rem);
+}
+
+.hero-pixel-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
 .hero-headline {
@@ -119,7 +130,7 @@
   .hero-fan-card:hover {
     transform: translateY(-16px) rotate(0deg) scale(1.07);
     z-index: 20;
-    border-color: var(--color-lime);
+    border-color: var(--color-white);
     box-shadow: 0 28px 54px -10px rgba(4, 3, 40, 0.56);
   }
 }
@@ -154,27 +165,28 @@
 .hero-tag-left {
   left: clamp(6%, 15%, 20%);
   top: 0;
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-deep);
   rotate: -6deg;
 }
 
 .hero-tag-left::after {
   right: 16px;
-  background: var(--color-lime);
+  background: var(--color-white);
 }
 
 .hero-tag-right {
   right: clamp(6%, 14%, 19%);
   top: 4%;
-  background: var(--color-coral);
+  background: var(--color-ink);
   color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   rotate: 6deg;
 }
 
 .hero-tag-right::after {
   left: 16px;
-  background: var(--color-coral);
+  background: var(--color-ink);
 }
 
 /* Description & Centered Dual CTAs */
@@ -200,20 +212,24 @@
   min-height: 46px;
   padding: 0.65rem 1.5rem;
   border-radius: 999px;
-  background: var(--color-lime);
-  color: var(--color-deep);
+  background: var(--color-electric);
+  color: var(--color-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 10px 26px rgba(4, 3, 40, 0.32);
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   transition:
     background-color 0.25s var(--ease-studio),
     color 0.25s var(--ease-studio),
+    border-color 0.25s var(--ease-studio),
     transform 0.25s var(--ease-studio);
 }
 
 .hero-start.studio-button:hover {
-  background: var(--color-white);
-  color: var(--color-deep);
+  background: var(--color-deep);
+  color: var(--color-white);
+  border-color: var(--color-white);
   transform: translateY(-2px);
 }
 
@@ -224,8 +240,8 @@
   min-height: 46px;
   padding: 0.65rem 1.4rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 8, 12, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: var(--color-white);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -237,8 +253,8 @@
 }
 
 .hero-play:hover {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--color-ink);
+  border-color: rgba(255, 255, 255, 0.65);
   transform: translateY(-2px);
 }
 
@@ -263,7 +279,17 @@
     padding-block: calc(var(--ics-height) + 0.75rem) 1.75rem;
     gap: 1.05rem;
   }
-  .hero-headline {
+  .hero-pixel-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.hero-headline {
     font-size: clamp(1.9rem, 9vw, 2.55rem);
     max-width: 14ch;
   }

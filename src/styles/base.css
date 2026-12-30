@@ -31,7 +31,7 @@
     outline-offset: 3px;
     box-shadow: 0 0 0 7px var(--color-royal);
   }
-  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  ::selection { background: var(--color-electric); color: var(--color-white); }
   html:has(dialog[open]) { overflow: hidden; }
 }
 

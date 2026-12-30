@@ -1,10 +1,10 @@
 .sr-section {
   --sr-bg: var(--color-ink);
   --sr-heading: var(--color-white);
-  --sr-highlight: var(--color-lime);
+  --sr-highlight: var(--color-violet);
   --sr-desc: var(--color-muted);
-  --sr-play-bg: var(--color-lime);
-  --sr-play-fg: var(--color-ink);
+  --sr-play-bg: var(--color-electric);
+  --sr-play-fg: var(--color-white);
   --sr-overlay-color: var(--color-ink);
   --sr-overlay-opacity: 0.2;
   --sr-pt: 32px;
@@ -73,7 +73,7 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(58% 48% at 88% 12%, color-mix(in srgb, var(--color-coral) 16%, transparent), transparent 72%),
+    radial-gradient(58% 48% at 88% 12%, color-mix(in srgb, var(--color-violet) 16%, transparent), transparent 72%),
     radial-gradient(56% 48% at 12% 86%, color-mix(in srgb, var(--color-deep) 30%, transparent), transparent 74%),
     radial-gradient(48% 38% at 50% 48%, color-mix(in srgb, var(--color-electric) 18%, transparent), transparent 76%);
 }
@@ -138,16 +138,16 @@
 .sr-full-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 40px;
-  padding: 0.25rem 0.28rem 0.25rem 0.95rem;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.3rem 0.32rem 0.3rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--color-electric);
   color: var(--color-white);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -159,12 +159,12 @@
 .sr-full-cta-circle {
   display: grid;
   place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.95rem;
+  height: 1.95rem;
   border-radius: 50%;
-  background: var(--sr-play-bg);
-  color: var(--sr-play-fg);
-  transition: transform 0.3s var(--ease-studio);
+  background: var(--color-white);
+  color: var(--color-electric);
+  transition: transform 0.3s var(--ease-studio), color 0.28s var(--ease-studio);
 }
 
 .sr-full-cta-circle svg {
@@ -173,11 +173,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .sr-full-cta:hover {
-    border-color: var(--sr-play-bg);
-    color: var(--sr-play-bg);
-    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--color-white);
+    color: var(--color-white);
+    background: var(--color-deep);
   }
   .sr-full-cta:hover .sr-full-cta-circle {
+    color: var(--color-deep);
     transform: scale(1.06);
   }
 }
@@ -214,11 +215,11 @@
 }
 
 .sr-reel-card[data-accent-index='1'] {
-  --sr-card-accent: var(--color-coral);
+  --sr-card-accent: var(--color-white);
 }
 
 .sr-reel-card[data-accent-index='2'] {
-  --sr-card-accent: var(--color-lime);
+  --sr-card-accent: var(--color-electric);
 }
 
 .sr-reel-card[data-accent-index='3'] {

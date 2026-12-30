@@ -103,7 +103,7 @@ export const defaultFooterShapes: FooterShape[] = [
     y: 24,
     size: 6.5,
     angle: 0,
-    color: '#F67040',
+    color: '#FFFFFF',
     enabled: true,
   },
   {
@@ -121,7 +121,7 @@ export const defaultFooterShapes: FooterShape[] = [
     y: 76,
     size: 5.5,
     angle: 22,
-    color: '#DAFF55',
+    color: '#8F78FA',
     enabled: true,
   },
 ]

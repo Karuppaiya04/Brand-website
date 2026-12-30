@@ -18,6 +18,7 @@ export function servicesMotion(
     const eyebrow = root.querySelectorAll('.svc-eyebrow')
     const sparkle = root.querySelectorAll('.svc-sparkle')
     const lines = root.querySelectorAll('.svc-line > span')
+    const ovalPath = root.querySelector<SVGPathElement>('.svc-hand-oval-path')
     const highlight = root.querySelectorAll('.svc-heading-accent')
     const desc = root.querySelectorAll('.svc-description')
     const cards = root.querySelectorAll('.svc-card')
@@ -63,6 +64,15 @@ export function servicesMotion(
         0.12,
       )
     }
+    if (ovalPath && !compact) {
+      const len = ovalPath.getTotalLength()
+      tl.fromTo(
+        ovalPath,
+        { strokeDasharray: len, strokeDashoffset: len, opacity: 0 },
+        { strokeDashoffset: 0, opacity: 1, duration: dur * 0.9, ease: 'power2.out', clearProps: 'strokeDasharray,strokeDashoffset,opacity' },
+        0.16,
+      )
+    }
     if (desc.length) {
       tl.from(
         desc,
@@ -88,20 +98,20 @@ export function servicesMotion(
         artNodes,
         {
           opacity: 0,
-          scale: 0.84,
-          rotation: compact ? -4 : -10,
-          duration: dur * 0.65,
-          stagger: settings.staggerSec,
+          scale: 0.88,
+          rotation: compact ? -4 : -8,
+          duration: dur * 0.55,
+          stagger: Math.min(0.04, settings.staggerSec),
           clearProps: 'transform,opacity',
         },
-        0.44,
+        0.2,
       )
     }
     if (navBar.length) {
       tl.from(
         navBar,
         { opacity: 0, y: 12, duration: dur * 0.45, clearProps: 'transform,opacity' },
-        0.58,
+        0.34,
       )
     }
   }

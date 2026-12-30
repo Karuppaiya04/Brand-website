@@ -212,41 +212,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.26em 0.82em 0.28em;
-  border-radius: 999px;
-  font-size: 0.78em;
-  line-height: 1;
-  letter-spacing: -0.032em;
+  padding: 0.14em 0.42em 0.16em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   color: var(--color-white);
-  background: radial-gradient(
-    90% 130% at 50% 0%,
-    rgba(143, 120, 250, 0.22) 0%,
-    rgba(2, 50, 248, 0.16) 54%,
-    rgba(8, 8, 12, 0.72) 100%
-  );
-  box-shadow:
-    0 12px 34px rgba(2, 50, 248, 0.26),
-    inset 0 1px 1px rgba(240, 227, 245, 0.28);
+}
+
+.svc-hand-oval {
+  position: absolute;
+  inset: -16% -12% -18% -10%;
+  width: 122%;
+  height: 134%;
+  color: var(--color-violet);
+  pointer-events: none;
+  transform: rotate(-2.4deg);
+  overflow: visible;
 }
 
 .svc-circle-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(
-    125deg,
-    rgba(240, 227, 245, 0.92) 0%,
-    rgba(143, 120, 250, 0.75) 36%,
-    rgba(2, 50, 248, 0.7) 66%,
-    rgba(218, 255, 85, 0.84) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
+  content: none;
 }
 
 .svc-heading-accent {
@@ -309,6 +293,8 @@
   border: 1px solid var(--svc-border);
   overflow: hidden;
   isolation: isolate;
+  --card-hover-bg: var(--color-electric);
+  --card-hover-fg: var(--color-white);
   transition:
     background-color var(--svc-hover-ms) var(--ease-studio),
     color var(--svc-hover-ms) var(--ease-studio),
@@ -316,7 +302,7 @@
 }
 
 .svc-card[data-surface='lavender'] {
-  border-color: color-mix(in srgb, var(--color-deep) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
 .svc-card-corner-accent {
@@ -325,7 +311,7 @@
   right: 1.15rem;
   width: 0.85rem;
   height: 0.85rem;
-  background: var(--color-deep);
+  background: var(--color-white);
   transform: rotate(22deg) scale(0.5);
   opacity: 0;
   pointer-events: none;
@@ -385,7 +371,7 @@
   min-height: calc(var(--svc-art-size) * 0.76);
 }
 
-/* Know More CTA Button */
+/* Uniform Electric Blue + White Know More CTA Button */
 .svc-know-more {
   position: relative;
   z-index: 2;
@@ -399,9 +385,9 @@
   font-weight: 800;
   letter-spacing: -0.015em;
   flex-shrink: 0;
-  color: var(--card-fg);
-  border: 1px solid color-mix(in srgb, var(--card-fg) 24%, transparent);
-  background: transparent;
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--color-electric);
   transition:
     background-color var(--svc-hover-ms) var(--ease-studio),
     color var(--svc-hover-ms) var(--ease-studio),
@@ -415,27 +401,19 @@
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 50%;
-  background: var(--color-lime);
-  color: var(--color-deep);
+  background: var(--color-white);
+  color: var(--color-electric);
   transition:
     background-color var(--svc-hover-ms) var(--ease-studio),
     color var(--svc-hover-ms) var(--ease-studio),
     transform var(--svc-hover-ms) var(--ease-studio);
 }
 
-.svc-card[data-index='0'] .svc-know-circle {
-  background: var(--color-coral);
-  color: var(--color-ink);
-}
-
-.svc-card[data-surface='lavender'] .svc-know-circle {
-  background: var(--color-deep);
-  color: var(--color-lavender);
-}
-
+.svc-card[data-index='0'] .svc-know-circle,
+.svc-card[data-surface='lavender'] .svc-know-circle,
 .svc-card[data-index='4'] .svc-know-circle {
-  background: var(--color-violet);
-  color: var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-electric);
 }
 
 .svc-know-circle svg {
@@ -488,12 +466,16 @@
   -webkit-user-drag: none;
 }
 
-/* Active Hover / Focus-Within State -> Neon Lime #DAFF55 + Dark #08080C Text */
+.svc-card[data-surface='lavender'] .svc-art-img {
+  filter: drop-shadow(0 14px 20px rgba(8, 1, 166, 0.24)) contrast(1.06);
+}
+
+/* Active Hover / Focus-Within State -> Blue/White uniform polish */
 @media (hover: hover) and (pointer: fine) {
   .svc-card[data-hover-enabled='true']:hover {
     background-color: var(--card-hover-bg);
     color: var(--card-hover-fg);
-    border-color: var(--card-hover-bg);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   .svc-card[data-hover-enabled='true']:hover .svc-num,
@@ -508,14 +490,14 @@
   }
 
   .svc-card[data-hover-enabled='true']:hover .svc-know-more {
-    background-color: var(--card-hover-fg);
-    color: var(--card-hover-bg);
-    border-color: var(--card-hover-fg);
+    background-color: var(--color-deep);
+    color: var(--color-white);
+    border-color: var(--color-white);
   }
 
   .svc-card[data-hover-enabled='true']:hover .svc-know-circle {
-    background-color: var(--card-hover-bg);
-    color: var(--card-hover-fg);
+    background-color: var(--color-white);
+    color: var(--color-deep);
     transform: translate(1px, -1px);
   }
 
@@ -532,7 +514,7 @@
 .svc-card[data-hover-enabled='true']:focus-within {
   background-color: var(--card-hover-bg);
   color: var(--card-hover-fg);
-  border-color: var(--card-hover-bg);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .svc-card[data-hover-enabled='true']:focus-within .svc-num,
@@ -542,26 +524,26 @@
 }
 
 .svc-card[data-hover-enabled='true']:focus-within .svc-know-more {
-  background-color: var(--card-hover-fg);
-  color: var(--color-lime);
-  border-color: var(--card-hover-fg);
+  background-color: var(--color-deep);
+  color: var(--color-white);
+  border-color: var(--color-white);
 }
 
 .svc-card[data-hover-enabled='true']:focus-within .svc-know-circle {
-  background-color: var(--color-lime);
-  color: var(--card-hover-fg);
+  background-color: var(--color-white);
+  color: var(--color-deep);
 }
 
 .svc-card[data-hover-enabled='true']:focus-within .svc-art-img {
   transform: translate3d(-6px, -10px, 0) scale(var(--svc-art-scale)) rotate(var(--svc-art-rot));
 }
 
-/* Mobile-specific active centered card treatment (inspired by desktop lime hover state) */
+/* Mobile-specific active centered card treatment */
 @media (max-width: 47.999rem) {
   .svc-card[data-mobile-active='true'] {
     background-color: var(--card-hover-bg);
     color: var(--card-hover-fg);
-    border-color: var(--card-hover-bg);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   .svc-card[data-mobile-active='true'] .svc-num,
@@ -576,14 +558,14 @@
   }
 
   .svc-card[data-mobile-active='true'] .svc-know-more {
-    background-color: var(--card-hover-fg);
-    color: var(--color-lime);
-    border-color: var(--card-hover-fg);
+    background-color: var(--color-deep);
+    color: var(--color-white);
+    border-color: var(--color-white);
   }
 
   .svc-card[data-mobile-active='true'] .svc-know-circle {
-    background-color: var(--color-lime);
-    color: var(--card-hover-fg);
+    background-color: var(--color-white);
+    color: var(--color-deep);
   }
 
   .svc-card[data-mobile-active='true'] .svc-art-img {
@@ -678,9 +660,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .svc-nav-btn:enabled:hover {
-    background: var(--color-lime);
-    border-color: var(--color-lime);
-    color: var(--color-ink);
+    background: var(--color-electric);
+    border-color: var(--color-electric);
+    color: var(--color-white);
     transform: translateY(-1px);
   }
 }

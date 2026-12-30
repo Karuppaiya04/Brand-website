@@ -35,13 +35,13 @@
     line-height: 1.25;
     transition: transform .3s var(--ease-studio), background-color .25s, color .25s;
   }
-  .studio-button.is-primary { background: var(--color-lime); color: var(--color-deep); }
+  .studio-button.is-primary { background: var(--color-electric); color: var(--color-white); border-color: rgba(255, 255, 255, 0.22); }
   .studio-button.is-outline { border-color: currentColor; }
   .studio-button:disabled { opacity: .55; }
   @media (hover: hover) and (pointer: fine) {
     .studio-button:hover:not(:disabled) {
       transform: translateY(-2px);
-      background: var(--color-royal);
+      background: var(--color-deep);
       color: var(--color-white);
     }
   }
