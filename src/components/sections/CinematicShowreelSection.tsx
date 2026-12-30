@@ -203,11 +203,11 @@ export function CinematicShowreelSection({ config: rawConfig }: CinematicShowree
                 <button
                   type="button"
                   className="sr-full-cta"
+                  aria-label={config.content.playButtonLabel || 'Play showreel'}
                   onClick={(e) => handleOpenFullReel(e.currentTarget)}
                 >
-                  <span>{config.content.playButtonLabel}</span>
                   <span className="sr-full-cta-circle" aria-hidden="true">
-                    <Play size={13} fill="currentColor" />
+                    <Play size={16} fill="currentColor" />
                   </span>
                 </button>
               )}

@@ -87,7 +87,7 @@
 .sr-top-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.85rem 1.25rem;
   margin-bottom: var(--sr-gap);
@@ -136,50 +136,47 @@
 }
 
 .sr-full-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  padding: 0.3rem 0.32rem 0.3rem 1.05rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
   background: var(--color-electric);
   color: var(--color-white);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     border-color 0.28s var(--ease-studio),
-    color 0.28s var(--ease-studio),
-    background-color 0.28s var(--ease-studio);
+    background-color 0.28s var(--ease-studio),
+    transform 0.28s var(--ease-studio);
 }
 
 .sr-full-cta-circle {
   display: grid;
   place-items: center;
-  width: 1.95rem;
-  height: 1.95rem;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  background: var(--color-white);
-  color: var(--color-electric);
+  background: transparent;
+  color: var(--color-white);
   transition: transform 0.3s var(--ease-studio), color 0.28s var(--ease-studio);
 }
 
 .sr-full-cta-circle svg {
-  margin-left: 1px;
+  margin-left: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .sr-full-cta:hover {
     border-color: var(--color-white);
-    color: var(--color-white);
     background: var(--color-deep);
+    transform: scale(1.06);
   }
   .sr-full-cta:hover .sr-full-cta-circle {
-    color: var(--color-deep);
-    transform: scale(1.06);
+    color: var(--color-white);
   }
 }
 
