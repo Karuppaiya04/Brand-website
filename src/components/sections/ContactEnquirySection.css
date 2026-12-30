@@ -504,7 +504,7 @@
 
 .ct-field-wrap:focus-within .ct-field-label,
 .ct-form-group.has-focus-anim:focus-within .ct-group-heading {
-  color: var(--ct-input-focus, #0232f8);
+  color: #08080c;
 }
 
 .ct-input-shell {
@@ -584,7 +584,7 @@
   bottom: 0;
   height: 2px;
   border-radius: 0 0 4px 4px;
-  background: var(--ct-input-focus, #0232f8);
+  background: #08080c;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.34s var(--ease-studio);
@@ -596,11 +596,17 @@
   transform: scaleX(1);
 }
 
+.ct-input:focus,
+.ct-textarea:focus,
+.ct-select:focus,
 .ct-input:focus-visible,
 .ct-textarea:focus-visible,
 .ct-select:focus-visible {
-  outline: none;
-  border-color: var(--ct-input-focus, #0232f8);
+  outline: 0;
+  outline-offset: 0;
+  box-shadow: none;
+  border-color: #9ca3b8;
+  background: #ffffff;
 }
 
 .ct-field-wrap.has-error .ct-input,

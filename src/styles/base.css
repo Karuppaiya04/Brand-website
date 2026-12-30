@@ -27,9 +27,9 @@
   button:enabled, select:enabled { cursor: pointer; }
   :disabled { cursor: not-allowed; }
   :focus-visible {
-    outline: 3px solid var(--color-white);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 7px var(--color-royal);
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+    box-shadow: none;
   }
   ::selection { background: var(--color-electric); color: var(--color-white); }
   html:has(dialog[open]) { overflow: hidden; }
