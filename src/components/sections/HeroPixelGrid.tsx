@@ -13,12 +13,13 @@ const PIXEL_TINTS = [
 ]
 
 function isInsideWaveBand(nx: number, ny: number, phase = 0): number {
-  const waveCenter = 0.44 + 0.24 * Math.sin(nx * Math.PI * 1.9 - 0.3 + phase)
-  const halfBand = 0.28 + 0.06 * Math.cos(nx * Math.PI * 2.1 + 0.4)
+  const waveCenter = 0.45 + 0.22 * Math.sin(nx * Math.PI * 1.9 - 0.3 + phase)
+  const halfBand = 0.27 + 0.06 * Math.cos(nx * Math.PI * 2.1 + 0.4)
   const dist = Math.abs(ny - waveCenter)
   if (dist > halfBand) return 0
   const edgeFade = 1 - Math.pow(dist / halfBand, 1.85)
-  return Math.max(0, Math.min(1, edgeFade))
+  const topFade = Math.min(1, Math.max(0, (ny - 0.03) / 0.12))
+  return Math.max(0, Math.min(1, edgeFade * topFade))
 }
 
 export function HeroPixelGrid({
@@ -52,8 +53,8 @@ export function HeroPixelGrid({
     let sweepX = 0
 
     function resize() {
-      if (!canvas || !host) return
-      const rect = host.getBoundingClientRect()
+      if (!canvas) return
+      const rect = canvas.getBoundingClientRect()
       width = Math.max(1, Math.round(rect.width))
       height = Math.max(1, Math.round(rect.height))
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -64,11 +65,14 @@ export function HeroPixelGrid({
     }
 
     function igniteCluster(clientX: number, clientY: number, strong = true) {
-      if (!host || cols === 0 || rows === 0) return
-      const rect = host.getBoundingClientRect()
+      if (!canvas || cols === 0 || rows === 0) return
+      const headerBottom = document.querySelector<HTMLElement>('.ics-header')?.getBoundingClientRect().bottom ?? 0
+      if (clientY <= headerBottom + 8) return
+
+      const rect = canvas.getBoundingClientRect()
       const px = clientX - rect.left
       const py = clientY - rect.top
-      if (px < 0 || py < 0 || px > rect.width || py > rect.height) return
+      if (px < 0 || py < 20 || px > rect.width || py > rect.height) return
 
       const gx = Math.floor(px / cellSize)
       const gy = Math.floor(py / cellSize)
@@ -80,7 +84,7 @@ export function HeroPixelGrid({
           if (dist > radius) continue
           const c = gx + dx
           const r = gy + dy
-          if (c < 0 || c >= cols || r < 0 || r >= rows) continue
+          if (c < 0 || c >= cols || r < 2 || r >= rows) continue
 
           const probability = dist < 1.6 ? 0.96 : (strong ? 0.56 : 0.44) * (1 - dist / radius)
           if (Math.random() > probability) continue
@@ -97,15 +101,15 @@ export function HeroPixelGrid({
     }
 
     function igniteWavePulse() {
-      if (cols === 0 || rows === 0) return
+      if (cols === 0 || rows <= 2) return
       sweepX = (sweepX + 0.045) % 1
       const cBase = Math.floor(sweepX * cols)
-      const waveCenter = 0.44 + 0.24 * Math.sin(sweepX * Math.PI * 1.9 - 0.3)
+      const waveCenter = 0.45 + 0.22 * Math.sin(sweepX * Math.PI * 1.9 - 0.3)
       const rBase = Math.floor(waveCenter * rows + (Math.random() - 0.5) * rows * 0.22)
 
       for (let i = 0; i < 6; i++) {
         const c = Math.max(0, Math.min(cols - 1, cBase + Math.floor((Math.random() - 0.5) * 7)))
-        const r = Math.max(0, Math.min(rows - 1, rBase + Math.floor((Math.random() - 0.5) * 6)))
+        const r = Math.max(2, Math.min(rows - 1, rBase + Math.floor((Math.random() - 0.5) * 6)))
         const key = `${c},${r}`
         lit.set(key, {
           alpha: 0.42 + Math.random() * 0.46,
@@ -117,9 +121,9 @@ export function HeroPixelGrid({
       for (let i = 0; i < 3; i++) {
         const rc = Math.floor(Math.random() * cols)
         const nx = (rc + 0.5) / cols
-        const wc = 0.44 + 0.24 * Math.sin(nx * Math.PI * 1.9 - 0.3)
+        const wc = 0.45 + 0.22 * Math.sin(nx * Math.PI * 1.9 - 0.3)
         const rr = Math.max(
-          0,
+          2,
           Math.min(rows - 1, Math.floor((wc + (Math.random() - 0.5) * 0.32) * rows)),
         )
         lit.set(`${rc},${rr}`, {
@@ -182,6 +186,7 @@ export function HeroPixelGrid({
 
     function onPointerMove(e: PointerEvent) {
       if (reducedMotion || e.pointerType === 'touch') return
+      if (e.target instanceof Element && e.target.closest('.ics-header')) return
       igniteCluster(e.clientX, e.clientY, true)
     }
 
@@ -195,7 +200,7 @@ export function HeroPixelGrid({
       resize()
       if (reducedMotion) drawFrame(performance.now())
     })
-    ro.observe(host)
+    ro.observe(canvas)
 
     const io = new IntersectionObserver(
       (entries) => {

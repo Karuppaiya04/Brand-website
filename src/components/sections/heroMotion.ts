@@ -51,6 +51,9 @@ export function heroMotion(root: HTMLElement, compact: boolean) {
 
   function move(e: PointerEvent) {
     if (e.pointerType === 'touch') return
+    if (e.target instanceof Element && e.target.closest('.ics-header')) return
+    const headerBottom = document.querySelector<HTMLElement>('.ics-header')?.getBoundingClientRect().bottom ?? 0
+    if (e.clientY <= headerBottom) return
     const rect = root.getBoundingClientRect()
     for (const tag of tags) {
       tag.x(((e.clientX - rect.left) / rect.width - 0.5) * tag.depth)
