@@ -13,7 +13,7 @@
 }
 
 .svc-modal::backdrop {
-  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  background: color-mix(in srgb, var(--color-deep) 92%, transparent);
   backdrop-filter: blur(14px);
 }
 
@@ -34,10 +34,10 @@
   position: relative;
   width: min(100%, 58rem);
   border-radius: 1.5rem;
-  background: var(--color-panel);
-  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  background: var(--color-deep);
+  border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
   padding: clamp(1.25rem, 3.2vw, 2.5rem);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 32px 80px rgba(4, 3, 40, 0.55);
   overflow: hidden;
 }
 
@@ -140,9 +140,9 @@
   padding: 1.5rem;
   border-radius: 1.25rem;
   background:
-    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--color-deep) 35%, transparent), transparent 72%),
-    var(--color-ink);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--color-electric) 36%, transparent), transparent 72%),
+    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .svc-modal-art img {

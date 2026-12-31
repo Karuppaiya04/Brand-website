@@ -28,9 +28,14 @@ export function ApproachGeometricArtwork({
     )
   }
 
-  const isDarkText = cardTextColor.toLowerCase() === '#08080c' || cardTextColor === 'var(--color-ink)'
+  const normalized = cardTextColor.trim().toLowerCase()
+  const isDarkText =
+    normalized === '#08080c' ||
+    normalized === '#0801a6' ||
+    cardTextColor === 'var(--color-ink)' ||
+    cardTextColor === 'var(--color-deep)'
   const accentStroke = isDarkText ? '#0232F8' : '#FFFFFF'
-  const secondaryFill = isDarkText ? '#08080C' : '#D9E1FF'
+  const secondaryFill = isDarkText ? '#0801A6' : '#DCE4FF'
 
   return (
     <svg
@@ -98,12 +103,12 @@ export function ApproachGeometricArtwork({
           />
           <path
             d="M18 46L30 33L38 39L52 20"
-            stroke="#0232F8"
+            stroke="#FFFFFF"
             strokeWidth="3.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="52" cy="20" r="4.5" fill="#0232F8" />
+          <circle cx="52" cy="20" r="4.5" fill="#FFFFFF" />
         </>
       )}
     </svg>

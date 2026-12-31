@@ -95,16 +95,16 @@
     90deg,
     transparent 0%,
     #000 var(--tb-edge-fade),
-    #000 calc(100% - max(var(--tb-edge-fade), 5rem)),
-    transparent calc(100% - 3rem),
+    #000 calc(100% - max(var(--tb-edge-fade), 6rem)),
+    transparent calc(100% - 3.6rem),
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
     #000 var(--tb-edge-fade),
-    #000 calc(100% - max(var(--tb-edge-fade), 5rem)),
-    transparent calc(100% - 3rem),
+    #000 calc(100% - max(var(--tb-edge-fade), 6rem)),
+    transparent calc(100% - 3.6rem),
     transparent 100%
   );
 }
@@ -160,7 +160,7 @@
   max-width: none;
   object-fit: contain;
   opacity: var(--tb-logo-opacity);
-  filter: brightness(0);
+  filter: brightness(0) saturate(100%) invert(8%) sepia(98%) saturate(5800%) hue-rotate(242deg) brightness(68%) contrast(120%);
   transform: scale(1);
   transition:
     opacity 360ms var(--ease-studio),
@@ -228,18 +228,18 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-deep);
 }
 
 .tb-toggle > span {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(8, 8, 12, 0.16);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
+  border: 1px solid rgba(2, 50, 248, 0.22);
+  box-shadow: 0 4px 14px rgba(8, 1, 166, 0.12);
   transition:
     color 240ms var(--ease-studio),
     border-color 240ms var(--ease-studio),

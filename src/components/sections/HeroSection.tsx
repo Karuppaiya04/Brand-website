@@ -1,8 +1,7 @@
-import { useState, type CSSProperties } from 'react'
+import { type CSSProperties } from 'react'
 import { heroShowcaseCards } from '../../config/hero'
 import { Container } from '../layout/Layout'
 import { ButtonLink } from '../ui/Button'
-import { VideoModal } from '../ui/VideoModal'
 import { defaultHeroSectionConfig } from '../../services/cmsDefaults'
 import { resolveSafeColor } from '../../config/sections/trustedBrands.config'
 import type { SectionConfig } from '../../types/cms'
@@ -21,15 +20,13 @@ export function HeroSection({
   sectionId = 'home',
 }: HeroSectionProps) {
   const ref = useStudioMotion(heroMotion)
-  const [playing, setPlaying] = useState(false)
   const { content, design } = config
 
   if (!design.visible) return null
 
-  const videoUrl = content.showreelVideo?.url ?? null
   const customVars = {
     '--hero-accent': resolveSafeColor(design.accentColor, '#0232F8'),
-    '--hero-heading': resolveSafeColor(design.headingColor, '#101116'),
+    '--hero-heading': resolveSafeColor(design.headingColor, '#FFFFFF'),
   } as CSSProperties
 
   const handleCardScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -94,28 +91,8 @@ export function HeroSection({
           <ButtonLink className="hero-start" href={content.primaryCta.href || '#contact'}>
             {content.primaryCta.label}
           </ButtonLink>
-          {videoUrl && (
-            <button
-              type="button"
-              className="hero-play"
-              aria-haspopup="dialog"
-              onClick={() => setPlaying(true)}
-            >
-              {content.secondaryCtaLabel}
-            </button>
-          )}
         </div>
       </Container>
-      {playing && videoUrl && (
-        <VideoModal
-          src={videoUrl}
-          title={content.showreelTitle}
-          close={() => {
-            setPlaying(false)
-            ref.current?.querySelector<HTMLButtonElement>('.hero-play')?.focus({ preventScroll: true })
-          }}
-        />
-      )}
     </section>
   )
 }

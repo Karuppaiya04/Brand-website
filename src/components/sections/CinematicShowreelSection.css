@@ -1,11 +1,11 @@
 .sr-section {
-  --sr-bg: var(--color-ink);
+  --sr-bg: var(--color-deep);
   --sr-heading: var(--color-white);
-  --sr-highlight: var(--color-violet);
-  --sr-desc: var(--color-muted);
+  --sr-highlight: #dce4ff;
+  --sr-desc: var(--color-lavender);
   --sr-play-bg: var(--color-electric);
   --sr-play-fg: var(--color-white);
-  --sr-overlay-color: var(--color-ink);
+  --sr-overlay-color: var(--color-deep);
   --sr-overlay-opacity: 0.2;
   --sr-pt: 32px;
   --sr-pb: 32px;
@@ -255,8 +255,8 @@
   aspect-ratio: 9 / 15;
   border-radius: var(--sr-radius);
   overflow: hidden;
-  background: #101018;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-deep);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transition: border-color 0.32s var(--ease-studio);
 }
 
@@ -293,7 +293,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(8, 8, 12, 0) 55%, rgba(8, 8, 12, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(8, 1, 166, 0) 55%, rgba(8, 1, 166, 0.56) 100%);
   opacity: 0.72;
   pointer-events: none;
 }
@@ -308,9 +308,9 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(8, 8, 12, 0.72);
+  background: rgba(8, 1, 166, 0.76);
   color: var(--color-white);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition:
@@ -361,7 +361,7 @@
 .sr-reel-sub {
   font-size: 0.8125rem;
   line-height: 1.38;
-  color: var(--color-muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .sr-reel-action {
@@ -371,7 +371,7 @@
   gap: 0.38rem;
   font-size: 0.78125rem;
   font-weight: 600;
-  color: var(--sr-card-accent);
+  color: #dce4ff;
 }
 
 /* Fallback single video frame when reel list is empty */

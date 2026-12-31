@@ -9,7 +9,7 @@
 .studio-video[data-aspect="4/5"] > div { width: min(92vw, 38rem); }
 .studio-video[data-aspect="1/1"] > div { width: min(92vw, 44rem); }
 .studio-video button { padding: .8rem; }
-.studio-video video { width: 100%; aspect-ratio: 16/9; background: var(--color-ink); object-fit: contain; }
+.studio-video video { width: 100%; aspect-ratio: 16/9; background: var(--color-deep); object-fit: contain; }
 .studio-video[data-aspect="9/16"] video { aspect-ratio: 9/16; max-height: 80dvh; }
 .studio-video[data-aspect="4/5"] video { aspect-ratio: 4/5; max-height: 80dvh; }
 .studio-video[data-aspect="1/1"] video { aspect-ratio: 1/1; max-height: 80dvh; }

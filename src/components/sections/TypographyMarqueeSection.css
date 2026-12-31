@@ -20,9 +20,11 @@
   width: 100%;
   overflow-x: clip;
   background:
-    radial-gradient(58% 95% at 22% 50%, color-mix(in srgb, var(--color-deep) 24%, transparent), transparent 74%),
-    radial-gradient(52% 95% at 78% 50%, color-mix(in srgb, var(--color-electric) 18%, transparent), transparent 74%),
+    radial-gradient(58% 95% at 22% 50%, color-mix(in srgb, var(--color-electric) 4%, transparent), transparent 74%),
+    radial-gradient(52% 95% at 78% 50%, color-mix(in srgb, var(--color-violet) 5%, transparent), transparent 74%),
     var(--tm-bg);
+  border-top: 1px solid rgba(2, 50, 248, 0.1);
+  border-bottom: 1px solid rgba(2, 50, 248, 0.1);
   color: var(--tm-solid-color);
   padding-block: var(--tm-pt) var(--tm-pb);
   display: var(--tm-mobile-display, block);
@@ -258,7 +260,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--color-deep);
 }
 
 .tm-toggle > span {
@@ -267,9 +269,9 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-ink) 86%, transparent);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
+  border: 1px solid rgba(2, 50, 248, 0.22);
+  box-shadow: 0 4px 14px rgba(8, 1, 166, 0.12);
   transition: color 0.25s, border-color 0.25s, background-color 0.25s;
 }
 

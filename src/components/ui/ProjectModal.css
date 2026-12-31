@@ -13,7 +13,7 @@
 }
 
 .sw-dialog::backdrop {
-  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  background: color-mix(in srgb, var(--color-deep) 92%, transparent);
   backdrop-filter: blur(14px);
 }
 
@@ -33,10 +33,10 @@
 .sw-dialog-card {
   width: min(100%, 66rem);
   border-radius: 1.5rem;
-  background: var(--color-panel);
-  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  background: var(--color-deep);
+  border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
   padding: clamp(1.15rem, 3vw, 2.25rem);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 32px 80px rgba(4, 3, 40, 0.55);
 }
 
 .sw-dialog-head {
@@ -97,8 +97,8 @@
   position: relative;
   border-radius: 1rem;
   overflow: hidden;
-  background: var(--color-ink);
-  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  background: #060180;
+  border: 1px solid color-mix(in srgb, var(--color-white) 16%, transparent);
   aspect-ratio: 16 / 10;
   display: grid;
   place-items: center;
@@ -197,15 +197,15 @@
   gap: 0.75rem;
   padding: 0.9rem;
   border-radius: 1.1rem;
-  background: var(--color-ink);
-  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .sw-archive-thumb {
   aspect-ratio: 16 / 10;
   border-radius: 0.75rem;
   overflow: hidden;
-  background: #0d0d15;
+  background: var(--color-deep);
   display: grid;
   place-items: center;
 }

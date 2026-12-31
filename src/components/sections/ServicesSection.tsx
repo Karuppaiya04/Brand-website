@@ -336,6 +336,7 @@ export function ServicesSection({ config: rawConfig }: ServicesSectionProps) {
       className="svc-section"
       style={sectionStyles}
       aria-labelledby="svc-heading"
+      data-gradient={config.design.gradientPreset === 'brand' ? 'brand' : 'none'}
     >
       <Container>
         <div className="svc-head">

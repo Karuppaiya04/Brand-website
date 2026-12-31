@@ -83,7 +83,7 @@
   color: var(--ct-desc-color, #b5b5c2);
 }
 
-/* Deep-to-Electric Blue Strategy Call Card (Left Column) */
+/* Hero Blue Gradient Strategy Call Card (Left Column) */
 .ct-artwork-card {
   position: relative;
   border-radius: 18px;
@@ -93,8 +93,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #0801a6;
-  border: 1px solid rgba(2, 50, 248, 0.28);
+  background: var(--background-image-brand);
+  border: 1px solid rgba(2, 50, 248, 0.24);
 }
 
 .ct-artwork-card.is-mobile-hidden {
@@ -104,9 +104,7 @@
 .ct-artwork-gradient {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(125% 95% at 50% 108%, rgba(2, 50, 248, 0.85) 0%, rgba(8, 1, 166, 0.72) 48%, rgba(8, 8, 12, 0.96) 86%),
-    linear-gradient(160deg, #08080c 0%, #0801a6 55%, #0232f8 100%);
+  background: linear-gradient(180deg, #0801a6 0%, #0232f8 58%, #8f78fa 100%);
   pointer-events: none;
 }
 
@@ -389,7 +387,7 @@
   font-weight: 600;
   font-size: 0.8125rem;
   letter-spacing: 0;
-  color: #1c1f2e;
+  color: #0801a6;
 }
 
 .ct-required-dot {
@@ -416,9 +414,9 @@
   min-height: 34px;
   padding: calc(var(--ct-pill-py-mobile, 6) * 1px) calc(var(--ct-pill-px-mobile, 12) * 1px);
   border-radius: 999px;
-  border: 1px solid var(--ct-divider, #d6dbe8);
+  border: 1px solid var(--ct-divider, #c8d2f0);
   background: transparent;
-  color: #08080c;
+  color: #0801a6;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -498,13 +496,13 @@
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #1c1f2e;
+  color: #0801a6;
   transition: color 0.25s var(--ease-studio);
 }
 
 .ct-field-wrap:focus-within .ct-field-label,
 .ct-form-group.has-focus-anim:focus-within .ct-group-heading {
-  color: #08080c;
+  color: #0232f8;
 }
 
 .ct-input-shell {
@@ -545,7 +543,7 @@
 
 .ct-select option {
   background: #ffffff;
-  color: #08080c;
+  color: #0801a6;
 }
 
 .ct-select-chevron {
@@ -553,7 +551,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #54586e;
+  color: #384374;
   pointer-events: none;
 }
 
@@ -572,8 +570,8 @@
 .ct-input:-webkit-autofill,
 .ct-input:-webkit-autofill:hover,
 .ct-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #08080c;
-  box-shadow: 0 0 0 1000px #f5f7fc inset;
+  -webkit-text-fill-color: #0801a6;
+  box-shadow: 0 0 0 1000px #f4f6ff inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -584,7 +582,7 @@
   bottom: 0;
   height: 2px;
   border-radius: 0 0 4px 4px;
-  background: #08080c;
+  background: #0232f8;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.34s var(--ease-studio);
@@ -605,7 +603,7 @@
   outline: 0;
   outline-offset: 0;
   box-shadow: none;
-  border-color: #9ca3b8;
+  border-color: #9ba8d9;
   background: #ffffff;
 }
 

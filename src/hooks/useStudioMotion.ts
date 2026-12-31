@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { gsap } from '../animation/studio'
 
 type MotionSetup<T extends HTMLElement> = (root: T, compact: boolean) => void | (() => void)
@@ -12,7 +12,7 @@ export function useStudioMotion<T extends HTMLElement>(setup: MotionSetup<T>) {
     const media = gsap.matchMedia(root)
     media.add({
       motion: '(prefers-reduced-motion: no-preference)',
-      desktop: '(min-width: 64rem) and (hover: hover) and (pointer: fine)',
+      desktop: '(min-width: 64rem)',
     }, ({ conditions }) => {
       if (!conditions?.motion) return
       return setup(root, !conditions.desktop)

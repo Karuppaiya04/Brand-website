@@ -73,11 +73,11 @@
   aspect-ratio: 1;
   border-radius: clamp(14px, 1.5vw, 20px);
   overflow: hidden;
-  background: var(--color-panel);
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: var(--color-deep);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
   box-shadow:
-    0 20px 44px -10px rgba(4, 3, 40, 0.45),
-    0 4px 14px rgba(4, 3, 40, 0.25);
+    0 20px 44px -10px rgba(8, 1, 166, 0.42),
+    0 4px 14px rgba(8, 1, 166, 0.24);
   margin-left: clamp(-28px, -2vw, -12px);
   transition:
     transform 0.38s var(--ease-studio),
@@ -178,15 +178,15 @@
 .hero-tag-right {
   right: clamp(6%, 14%, 19%);
   top: 4%;
-  background: var(--color-ink);
+  background: var(--color-deep);
   color: var(--color-white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   rotate: 6deg;
 }
 
 .hero-tag-right::after {
   left: 16px;
-  background: var(--color-ink);
+  background: var(--color-deep);
 }
 
 /* Description & Centered Dual CTAs */

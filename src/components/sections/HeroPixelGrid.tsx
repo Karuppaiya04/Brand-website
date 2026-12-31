@@ -7,17 +7,17 @@ interface LitCell {
 
 const PIXEL_TINTS = [
   '255, 255, 255',
-  '214, 224, 255',
-  '143, 120, 250',
+  '222, 232, 255',
   '196, 210, 255',
+  '168, 152, 255',
 ]
 
-function isInsideWaveBand(nx: number, ny: number): number {
-  const waveCenter = 0.44 + 0.23 * Math.sin(nx * Math.PI * 1.85 - 0.35)
-  const halfBand = 0.21 + 0.055 * Math.cos(nx * Math.PI * 2.1 + 0.4)
+function isInsideWaveBand(nx: number, ny: number, phase = 0): number {
+  const waveCenter = 0.44 + 0.24 * Math.sin(nx * Math.PI * 1.9 - 0.3 + phase)
+  const halfBand = 0.28 + 0.06 * Math.cos(nx * Math.PI * 2.1 + 0.4)
   const dist = Math.abs(ny - waveCenter)
   if (dist > halfBand) return 0
-  const edgeFade = 1 - Math.pow(dist / halfBand, 1.8)
+  const edgeFade = 1 - Math.pow(dist / halfBand, 1.85)
   return Math.max(0, Math.min(1, edgeFade))
 }
 
@@ -37,7 +37,7 @@ export function HeroPixelGrid({
     if (!ctx) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const cellSize = 13
+    const cellSize = 14
     const lit = new Map<string, LitCell>()
 
     let width = 0
@@ -49,6 +49,7 @@ export function HeroPixelGrid({
     let rafId = 0
     let lastTime = performance.now()
     let ambientTimer = 0
+    let sweepX = 0
 
     function resize() {
       if (!canvas || !host) return
@@ -62,14 +63,16 @@ export function HeroPixelGrid({
       rows = Math.ceil(height / cellSize)
     }
 
-    function igniteCluster(clientX: number, clientY: number) {
-      if (!host) return
+    function igniteCluster(clientX: number, clientY: number, strong = true) {
+      if (!host || cols === 0 || rows === 0) return
       const rect = host.getBoundingClientRect()
       const px = clientX - rect.left
       const py = clientY - rect.top
+      if (px < 0 || py < 0 || px > rect.width || py > rect.height) return
+
       const gx = Math.floor(px / cellSize)
       const gy = Math.floor(py / cellSize)
-      const radius = 6
+      const radius = strong ? 6 : 4
 
       for (let dy = -radius; dy <= radius; dy++) {
         for (let dx = -radius; dx <= radius; dx++) {
@@ -79,16 +82,11 @@ export function HeroPixelGrid({
           const r = gy + dy
           if (c < 0 || c >= cols || r < 0 || r >= rows) continue
 
-          const nx = (c + 0.5) / Math.max(1, cols)
-          const ny = (r + 0.5) / Math.max(1, rows)
-          const mask = isInsideWaveBand(nx, ny)
-          if (mask <= 0.04) continue
-
-          const probability = dist < 1.6 ? 0.94 : 0.48 * (1 - dist / radius)
+          const probability = dist < 1.6 ? 0.96 : (strong ? 0.56 : 0.44) * (1 - dist / radius)
           if (Math.random() > probability) continue
 
           const key = `${c},${r}`
-          const strength = (1 - dist / (radius + 0.5)) * (0.62 + Math.random() * 0.36) * Math.max(0.5, mask)
+          const strength = (1 - dist / (radius + 0.6)) * (strong ? 0.95 : 0.72)
           const existing = lit.get(key)
           lit.set(key, {
             alpha: Math.max(existing?.alpha ?? 0, strength),
@@ -98,22 +96,37 @@ export function HeroPixelGrid({
       }
     }
 
-    function igniteAmbient() {
+    function igniteWavePulse() {
       if (cols === 0 || rows === 0) return
-      const c = Math.floor(Math.random() * cols)
-      const nx = (c + 0.5) / cols
-      const waveCenter = 0.44 + 0.23 * Math.sin(nx * Math.PI * 1.85 - 0.35)
-      const rCenter = Math.floor(waveCenter * rows)
-      const offset = Math.floor((Math.random() - 0.5) * Math.max(4, rows * 0.28))
-      const r = Math.max(0, Math.min(rows - 1, rCenter + offset))
-      const mask = isInsideWaveBand(nx, (r + 0.5) / rows)
-      if (mask <= 0.1) return
+      sweepX = (sweepX + 0.045) % 1
+      const cBase = Math.floor(sweepX * cols)
+      const waveCenter = 0.44 + 0.24 * Math.sin(sweepX * Math.PI * 1.9 - 0.3)
+      const rBase = Math.floor(waveCenter * rows + (Math.random() - 0.5) * rows * 0.22)
 
-      const key = `${c},${r}`
-      lit.set(key, {
-        alpha: 0.32 + Math.random() * 0.42,
-        tint: PIXEL_TINTS[(c + r) % PIXEL_TINTS.length],
-      })
+      for (let i = 0; i < 6; i++) {
+        const c = Math.max(0, Math.min(cols - 1, cBase + Math.floor((Math.random() - 0.5) * 7)))
+        const r = Math.max(0, Math.min(rows - 1, rBase + Math.floor((Math.random() - 0.5) * 6)))
+        const key = `${c},${r}`
+        lit.set(key, {
+          alpha: 0.42 + Math.random() * 0.46,
+          tint: PIXEL_TINTS[(c + r) % PIXEL_TINTS.length],
+        })
+      }
+
+      // Secondary random subtle shimmer across grid
+      for (let i = 0; i < 3; i++) {
+        const rc = Math.floor(Math.random() * cols)
+        const nx = (rc + 0.5) / cols
+        const wc = 0.44 + 0.24 * Math.sin(nx * Math.PI * 1.9 - 0.3)
+        const rr = Math.max(
+          0,
+          Math.min(rows - 1, Math.floor((wc + (Math.random() - 0.5) * 0.32) * rows)),
+        )
+        lit.set(`${rc},${rr}`, {
+          alpha: 0.35 + Math.random() * 0.4,
+          tint: PIXEL_TINTS[(rc * 3 + rr) % PIXEL_TINTS.length],
+        })
+      }
     }
 
     function drawFrame(now: number) {
@@ -134,7 +147,7 @@ export function HeroPixelGrid({
           if (mask <= 0.03) continue
 
           const y = r * cellSize
-          const lineAlpha = 0.085 * mask
+          const lineAlpha = 0.115 * mask
           ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha.toFixed(3)})`
           ctx.lineWidth = 0.75
           ctx.strokeRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1)
@@ -143,21 +156,19 @@ export function HeroPixelGrid({
 
       if (!reducedMotion) {
         ambientTimer += dt
-        if (ambientTimer > 0.16) {
+        if (ambientTimer > 0.11) {
           ambientTimer = 0
-          igniteAmbient()
-          if (Math.random() > 0.4) igniteAmbient()
+          igniteWavePulse()
         }
 
-        // Render and fade active illuminated pixel cells
         for (const [key, cell] of lit) {
           const [cs, rs] = key.split(',')
           const x = Number(cs) * cellSize
           const y = Number(rs) * cellSize
-          ctx.fillStyle = `rgba(${cell.tint}, ${(cell.alpha * 0.85).toFixed(3)})`
+          ctx.fillStyle = `rgba(${cell.tint}, ${(cell.alpha * 0.92).toFixed(3)})`
           ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2)
 
-          cell.alpha -= dt * 1.15
+          cell.alpha -= dt * 0.85
           if (cell.alpha <= 0.015) {
             lit.delete(key)
           }
@@ -171,13 +182,12 @@ export function HeroPixelGrid({
 
     function onPointerMove(e: PointerEvent) {
       if (reducedMotion || e.pointerType === 'touch') return
-      igniteCluster(e.clientX, e.clientY)
+      igniteCluster(e.clientX, e.clientY, true)
     }
 
     resize()
-    // Seed a handful of crisp initial wave squares so it looks dynamic on first paint
     if (!reducedMotion) {
-      for (let i = 0; i < 16; i++) igniteAmbient()
+      for (let i = 0; i < 6; i++) igniteWavePulse()
     }
     drawFrame(performance.now())
 
@@ -202,13 +212,13 @@ export function HeroPixelGrid({
     )
     io.observe(host)
 
-    host.addEventListener('pointermove', onPointerMove, { passive: true })
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
 
     return () => {
       cancelAnimationFrame(rafId)
       ro.disconnect()
       io.disconnect()
-      host.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointermove', onPointerMove)
     }
   }, [containerRef])
 

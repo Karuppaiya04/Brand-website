@@ -11,8 +11,8 @@ export const defaultApproachSteps: ApproachStep[] = [
     title: "Discover",
     description:
       "Learn your brand, audience and goal.",
-    backgroundColor: { kind: 'token', token: 'ink' },
-    textColor: { kind: 'token', token: 'white' },
+    backgroundColor: { kind: 'token', token: 'white' },
+    textColor: { kind: 'token', token: 'deep' },
     artworkKind: 'triangle',
     customArtwork: null,
     artworkAlt: 'Geometric discovery triangle accent',
@@ -48,7 +48,7 @@ export const defaultApproachSteps: ApproachStep[] = [
     description:
       "Design, shoot and cut the work.",
     backgroundColor: { kind: 'token', token: 'lavender' },
-    textColor: { kind: 'token', token: 'ink' },
+    textColor: { kind: 'token', token: 'deep' },
     artworkKind: 'prism',
     customArtwork: null,
     artworkAlt: 'Creative production prism visual',
@@ -84,7 +84,7 @@ export const defaultApproachSteps: ApproachStep[] = [
     description:
       "Hand over final files and go live.",
     backgroundColor: { kind: 'token', token: 'violet' },
-    textColor: { kind: 'token', token: 'ink' },
+    textColor: { kind: 'token', token: 'white' },
     artworkKind: 'growth',
     customArtwork: null,
     artworkAlt: 'Growth-inspired geometric arc visual',

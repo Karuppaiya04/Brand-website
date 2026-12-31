@@ -17,8 +17,8 @@
   --size-icon: var(--ft-dicon);
   --size-socialAlign: var(--ft-dsocialAlign);
   --size-legalAlign: var(--ft-dlegalAlign);
-  background: var(--ft-background);
-  border-top: 1px solid var(--ft-border);
+  background: var(--background-image-brand);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--ft-link);
   padding-block: var(--size-top) var(--size-bottom);
   overflow: clip;
@@ -45,7 +45,7 @@
   border-radius:999px;
   background: var(--color-electric);
   color: var(--color-white);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
   font-family:var(--font-display);
   font-size:15px;
   font-weight:600;

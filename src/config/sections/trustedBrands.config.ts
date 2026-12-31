@@ -89,7 +89,7 @@ export const trustedBrandsConfig: TrustedBrandsSectionConfig = {
     marqueeDirection: 'left',
     pauseOnHover: true,
     pauseOnFocus: true,
-    showPlayPauseControl: true,
+    showPlayPauseControl: false,
     hoverScale: 1.05,
   },
 }

@@ -1,39 +1,52 @@
 import { gsap } from '../../animation/studio'
 
 export function heroMotion(root: HTMLElement, compact: boolean) {
-  const intro = gsap.timeline({ defaults: { duration: compact ? 0.32 : 0.48, ease: 'power3.out' } })
+  const intro = gsap.timeline({ defaults: { duration: compact ? 0.36 : 0.54, ease: 'power3.out' } })
   intro
-    .from('.hero-line > span', { yPercent: 42, opacity: 0.75, stagger: 0.05, clearProps: 'transform,opacity' }, 0)
+    .from('.hero-line > span', { yPercent: 45, opacity: 0.72, stagger: 0.06, clearProps: 'transform,opacity' }, 0)
     .from(
       '.hero-fan-card',
       {
-        y: compact ? 10 : 16,
-        opacity: 0.82,
-        scale: 0.96,
-        stagger: { amount: 0.14, from: 'center' },
+        y: compact ? 12 : 20,
+        opacity: 0.8,
+        scale: 0.94,
+        stagger: { amount: 0.16, from: 'center' },
         clearProps: 'opacity,scale',
       },
-      0.06,
+      0.05,
     )
     .from(
       '.hero-tag',
       {
-        opacity: 0.75,
-        scale: 0.9,
-        y: 6,
+        opacity: 0.72,
+        scale: 0.88,
+        y: 8,
         stagger: 0.05,
         clearProps: 'transform,opacity,scale',
       },
       0.14,
     )
-    .from('.hero-description, .hero-controls', { opacity: 0.85, y: 10, stagger: 0.05, clearProps: 'transform,opacity' }, 0.16)
+    .from('.hero-description, .hero-controls', { opacity: 0.85, y: 12, stagger: 0.06, clearProps: 'transform,opacity' }, 0.16)
 
-  if (compact) return
+  const tagFloat = gsap.to('.hero-tag', {
+    y: -4,
+    duration: 2.2,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    stagger: 0.45,
+  })
+
+  if (compact) {
+    return () => {
+      tagFloat.kill()
+    }
+  }
 
   const tags = Array.from(root.querySelectorAll<HTMLElement>('[data-depth]')).map((el) => ({
     x: gsap.quickTo(el, 'x', { duration: 0.65, ease: 'power2.out' }),
     y: gsap.quickTo(el, 'y', { duration: 0.65, ease: 'power2.out' }),
-    depth: Number(el.dataset.depth) || 12,
+    depth: Number(el.dataset.depth) || 14,
   }))
 
   function move(e: PointerEvent) {
@@ -52,10 +65,11 @@ export function heroMotion(root: HTMLElement, compact: boolean) {
     }
   }
 
-  root.addEventListener('pointermove', move)
+  window.addEventListener('pointermove', move, { passive: true })
   root.addEventListener('pointerleave', reset)
   return () => {
-    root.removeEventListener('pointermove', move)
+    tagFloat.kill()
+    window.removeEventListener('pointermove', move)
     root.removeEventListener('pointerleave', reset)
   }
 }

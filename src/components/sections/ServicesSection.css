@@ -1,9 +1,9 @@
 .svc-section {
-  --svc-bg: var(--color-ink);
+  --svc-bg: var(--color-deep);
   --svc-heading: var(--color-white);
-  --svc-body: var(--color-muted);
-  --svc-accent: var(--color-lime);
-  --svc-border: rgba(255, 255, 255, 0.1);
+  --svc-body: var(--color-lavender);
+  --svc-accent: #dce4ff;
+  --svc-border: rgba(255, 255, 255, 0.22);
   --svc-radius: 16px;
   --svc-pt: 56px;
   --svc-pb: 56px;
@@ -26,6 +26,10 @@
   color: var(--svc-heading);
   padding-block: var(--svc-pt) var(--svc-pb);
   display: var(--svc-mobile-display, block);
+}
+
+.svc-section[data-gradient='brand'] {
+  background: var(--background-image-brand);
 }
 
 @media (min-width: 48rem) {
@@ -165,7 +169,7 @@
   font: 800 var(--text-label)/1.2 var(--font-sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-violet);
+  color: #e2e8ff;
 }
 
 .svc-sparkle {
@@ -223,7 +227,7 @@
   inset: -16% -12% -18% -10%;
   width: 122%;
   height: 134%;
-  color: var(--color-violet);
+  color: rgba(255, 255, 255, 0.9);
   pointer-events: none;
   transform: rotate(-2.4deg);
   overflow: visible;
@@ -468,6 +472,10 @@
 
 .svc-card[data-surface='lavender'] .svc-art-img {
   filter: drop-shadow(0 14px 20px rgba(8, 1, 166, 0.24)) contrast(1.06);
+}
+
+.svc-card[data-surface='dark'] {
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* Active Hover / Focus-Within State -> Blue/White uniform polish */

@@ -1,10 +1,10 @@
-﻿import { useEffect } from 'react'
+import { useEffect } from 'react'
 import Lenis from 'lenis'
 
 export function useSmoothScroll() {
   useEffect(() => {
     const desktop = window.matchMedia(
-      '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',
+      '(prefers-reduced-motion: no-preference) and (min-width: 64rem)',
     )
     let scroll: Lenis | undefined
     function sync() {
